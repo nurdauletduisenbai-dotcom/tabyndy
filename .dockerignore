@@ -19,6 +19,10 @@ dist
 .env.local
 .env.*.local
 
+# Firebase keys
+firebase-key*.json
+*-firebase-adminsdk-*.json
+
 # Editor / OS
 .vscode
 .idea

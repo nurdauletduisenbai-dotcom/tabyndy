@@ -12,7 +12,7 @@ function Intro() {
           <span className="block">Хобби</span>
           <span className="accent">стало работой.</span>
         </h1>
-        <p className="lead mt-6">Мы команда друзей из Алматы. Придумываем вещи и сами их печатаем.</p>
+        <p className="lead mt-6">Мы команда друзей из Астаны. Придумываем вещи и сами их печатаем.</p>
         <p className="mt-10 max-w-[48ch] text-[1.0625rem] leading-[1.55]">
           Вы приносите фото, трек с вершины или идею на словах. Мы придумываем форму, показываем превью,
           печатаем, собираем и упаковываем.
@@ -40,15 +40,15 @@ function Intro() {
         <figure className="grid gap-3 pt-10 md:pt-16">
           <div className="relative aspect-[4/5] overflow-hidden rounded-tile bg-plaster">
             <Image
-              src="/sites/tabyldy/img/gift/pack_stamp.jpg"
-              alt="Рука обводит печать «табылды» на крафтовой упаковке"
+              src="/sites/tabyldy/img/gift/pack_done.jpg"
+              alt="Готовая упаковка: крафт, оранжевая лента, чёрные уголки. Имя на ленте скрыто"
               fill
               priority
               sizes="(min-width: 768px) 21vw, 50vw"
               className="object-cover"
             />
           </div>
-          <figcaption className="micro">Печать обводим от руки.</figcaption>
+          <figcaption className="micro">Готово к отправке.</figcaption>
         </figure>
       </div>
     </section>

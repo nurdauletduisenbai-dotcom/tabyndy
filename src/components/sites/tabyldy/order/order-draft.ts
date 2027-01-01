@@ -13,7 +13,7 @@ import {
 import { addDays, formatDay, isDayOff, parseIso, readyDate } from "../lib/dates";
 import { NAME_MAX } from "../lib/stored-answers";
 import { withFullStop } from "../lib/typography";
-import type { OrderRequest } from "./order-context";
+import type { OrderPart, OrderRequest } from "./order-context";
 
 export type Step = "product" | "delivery" | "summary" | "done";
 export type DeliveryId = "pickup" | "courier" | "post";
@@ -26,15 +26,13 @@ export const stepTitles: Record<Step, string> = {
 };
 
 export const deliveries: { id: DeliveryId; label: string; text: string }[] = [
-  { id: "pickup", label: "Самовывоз в Алматы, 0 ₸", text: "Самовывоз в Алматы" },
-  { id: "courier", label: "Курьер по Алматы, от 1 500 ₸", text: "Курьер по Алматы" },
+  { id: "pickup", label: "Самовывоз в Астане, 0 ₸", text: "Самовывоз в Астане" },
+  { id: "courier", label: "Курьер по Астане, от 1 500 ₸", text: "Курьер по Астане" },
   { id: "post", label: "Казпочта, от 2 000 ₸", text: "Казпочта" },
 ];
 
 const POST_DAYS = 4;
 export const CUSTOM_DETAIL_PRICE = 5000;
-export const MAX_FILES = 6;
-export const MAX_FILE_MB = 25;
 
 /** What the visitor fills in inside the dialog. */
 export interface OrderDraft {
@@ -86,6 +84,8 @@ export interface Order {
   forMountain: boolean;
   /** The certificate was chosen on its page, so the dialog offers no other product. */
   fixedCertificate: boolean;
+  /** Things put together on the page, shown in place of the choices. */
+  parts: OrderPart[];
   /** Text already set on the page, shown in place of the name field. */
   inscription?: string;
   customDetail: string | null;
@@ -111,6 +111,22 @@ export const withCustomDetail = (variant: Variant, customDetail: string | null) 
   price: variant.price + (customDetail === null ? 0 : CUSTOM_DETAIL_PRICE),
   priceFrom: customDetail !== null,
 });
+
+/** "от 34 000 ₸" when some of the prices are still to be agreed. */
+export function formatTotal(parts: OrderPart[]) {
+  const known = parts.flatMap(({ price }) => price ?? []);
+  if (!known.length) return "Скажем в чате";
+  return formatPrice({ price: known.reduce((sum, price) => sum + price, 0), priceFrom: known.length < parts.length });
+}
+
+/** One row per thing; several things also show what each of them costs. */
+function partRows(parts: OrderPart[]): OrderRow[] {
+  if (parts.length === 1) return [{ label: "Что делаем", value: `${parts[0].name}, ${parts[0].text}` }];
+  return parts.map((part, index) => ({
+    label: `Вещь ${index + 1}`,
+    value: `${part.name}, ${part.text}: ${part.price === null ? "цену скажем в чате" : formatPrice({ price: part.price })}`,
+  }));
+}
 
 function engravingOf(product: Product, isCertificate: boolean, name: string): Order["engraving"] {
   const field = engravingFields[product.slug];
@@ -160,7 +176,9 @@ export function describeOrder(draft: OrderDraft, shared: SharedAnswers, today: D
   const tooLate = !isDigital && !!due && !!arrives && due < arrives;
   const occasion = isOccasion(shared.when) && !isPast ? occasions[shared.when].label : "";
 
-  const price = variant ? formatPrice(withCustomDetail(variant, customDetail)) : formatPrice(product);
+  const parts = request?.parts ?? [];
+  let price = variant ? formatPrice(withCustomDetail(variant, customDetail)) : formatPrice(product);
+  if (parts.length) price = formatTotal(parts);
   const engraving = engravingOf(product, isCertificate, shared.name);
   const engravingName = isCertificate ? "Для кого" : (engravingFields[product.slug]?.label ?? "Имя на вещи");
 
@@ -177,14 +195,17 @@ export function describeOrder(draft: OrderDraft, shared: SharedAnswers, today: D
   if (note) wishes.push(noteRow(note));
 
   const neededBy = !isDigital && due ? formatDay(due) : "";
+  let things: OrderRow[] = [{ label: "Вещь", value: product.name }];
+  if (parts.length) things = partRows(parts);
+  else if (isCertificate && variant) {
+    things = [{ label: "Сертификат", value: variant.gora ? `На гору ${variant.gora}` : variant.label }];
+  }
   const rows: (OrderRow | false)[] = [
-    isCertificate && variant
-      ? { label: "Сертификат", value: variant.gora ? `На гору ${variant.gora}` : variant.label }
-      : { label: "Вещь", value: product.name },
+    ...things,
     !isCertificate && !!variant && { label: "Вариант", value: variant.label },
     forMountain && { label: "Как вручить", value: variant?.card ? "Картхолдер с QR" : "Ссылкой и QR" },
     customDetail !== null && { label: "Своя деталь", value: customDetail.trim() || "Расскажу в чате" },
-    {
+    !parts.length && {
       label: isCertificate ? "Для кого" : "Надпись",
       value: request?.inscription || engraving.value || "Скажу в чате",
     },
@@ -203,6 +224,7 @@ export function describeOrder(draft: OrderDraft, shared: SharedAnswers, today: D
     isCertificate,
     forMountain,
     fixedCertificate: isCertificate && !!request?.variant,
+    parts,
     inscription: request?.inscription,
     customDetail,
     steps: isDigital ? ["product", "summary"] : ["product", "delivery", "summary"],
@@ -226,10 +248,10 @@ export function describeOrder(draft: OrderDraft, shared: SharedAnswers, today: D
     "Здравствуйте!",
     isCertificate && variant
       ? `Хочу подарить сертификат ${certificateInWords(variant)}.`
-      : `Хочу заказать: ${product.name}${variant ? ` (${variant.label})` : ""}.`,
+      : `Хочу заказать: ${parts.length ? "" : product.name}${variant ? ` (${variant.label})` : ""}${partsInWords(parts)}.`,
     customDetail !== null && `Своя деталь: ${customDetail.trim() || "напишу в чате"}.`,
-    forMountain && `Итого: ${price}.`,
-    !request?.inscription && `${engravingName}: ${engraving.value || "напишу в чате"}.`,
+    (forMountain || parts.length > 0) && `Итого: ${price}.`,
+    !request?.inscription && !parts.length && `${engravingName}: ${engraving.value || "напишу в чате"}.`,
     ...wishes.map(({ label, value }) => withFullStop(label === NOTE_LABEL ? value : `${label}: ${value}`)),
     !!occasion && `Повод: ${occasion}.`,
     !!neededBy &&
@@ -241,6 +263,8 @@ export function describeOrder(draft: OrderDraft, shared: SharedAnswers, today: D
   ];
   return { ...order, message: sentences.filter(Boolean).join(" ") };
 }
+
+const partsInWords = (parts: OrderPart[]) => parts.map(({ name, text }) => `${name}, ${text}`).join("; ");
 
 const NOTE_LABEL = "Пожелания";
 

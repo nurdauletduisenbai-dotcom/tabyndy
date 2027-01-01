@@ -3,16 +3,18 @@
 :root {
   color-scheme: light;
 
-  --paper: #eceef0;
-  --plaster: #dee1e4;
-  --line: #cdd1d5;
+  --paper: #eff4f5;
+  --plaster: #dde7ea;
+  --line: #c5d3d7;
   --white: #fff;
-  --ink: #14171a;
-  --ink-2: #565b61;
-  --ink-3: #6d7278;
-  --route: #e5600f;
-  --route-text: #ad3508;
-  --route-tint: #fce6d8;
+  --ink: #122f33;
+  --ink-2: #4a6165;
+  --ink-3: #5f777b;
+  --route: #1b789e;
+  --route-text: #12607f;
+  --route-tint: #fdf1d3;
+  --sun: #f6c54b;
+  --error: #ad3508;
   --focus: var(--ink);
 
   --font: "Geologica", "Geologica Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -43,8 +45,8 @@
   --r: 14px;
   --r-pill: 999px;
   --stroke: 1.5px;
-  --lift: 0 1px 2px #14171a0f, 0 12px 28px -18px #14171a3d;
-  --stage: 0 2px 4px #14171a0f, 0 28px 40px -26px #14171a52;
+  --lift: 0 1px 2px #122f330f, 0 12px 28px -18px #122f333d;
+  --stage: 0 2px 4px #122f330f, 0 28px 40px -26px #122f3352;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
@@ -54,6 +56,14 @@
   --d-settle: 0.48s;
   --d-scene: 0.7s;
   --bar-h: 72px;
+  /* The header stays in view: whatever sticks or scrolls to the top stops below it. */
+  --header-h: 64px;
+}
+
+@media (max-height: 480px) {
+  :root {
+    --header-h: 48px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -74,6 +84,7 @@
   html {
     background: var(--paper);
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--header-h);
   }
   @media (max-width: 767px) {
     html {

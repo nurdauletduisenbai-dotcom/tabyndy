@@ -115,14 +115,14 @@ export function KeyringPlayer({ only, children }: KeyringPlayerProps) {
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-5 [overflow-anchor:none] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:grid-rows-[auto_1fr]">
       <div className="md:col-start-1 md:row-start-1">{children}</div>
 
-      <div className="max-md:contents md:sticky md:top-6 md:z-20 md:col-start-2 md:row-span-2 md:row-start-1">
+      <div className="max-md:contents md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:z-20 md:col-start-2 md:row-span-2 md:row-start-1">
         <KeyringStage
           ref={stage}
           keyring={keyring}
           state={state}
           className={cn(
             isTyping ? "h-[30svh] min-h-[180px]" : "h-[min(46svh,100vw)] min-h-[300px]",
-            "max-md:sticky max-md:top-0 max-md:z-20 max-md:-mx-[var(--margin)] md:h-[min(78svh,680px)] md:min-h-[300px] md:rounded-tile",
+            "max-md:sticky max-md:top-(--header-h) max-md:z-20 max-md:-mx-[var(--margin)] md:h-[min(78svh-var(--header-h),680px)] md:min-h-[300px] md:rounded-tile",
           )}
         />
         {!only && (

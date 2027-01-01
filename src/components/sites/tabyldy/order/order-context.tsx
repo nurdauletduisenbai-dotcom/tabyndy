@@ -3,6 +3,16 @@
 import { createContext, useContext } from "react";
 import type { OrderRow } from "./order-draft";
 
+/** One of several things put together on a page. */
+export interface OrderPart {
+  name: string;
+  /** Everything chosen for it, in one line. */
+  text: string;
+  /** Null when the price is agreed by hand. */
+  price: number | null;
+  picture?: string;
+}
+
 /** What a page already knows about the order when it opens the dialog. */
 export interface OrderRequest {
   product: string;
@@ -20,6 +30,8 @@ export interface OrderRequest {
   /** Extra detail on a certificate's mountain. */
   customDetail?: string;
   files?: File[];
+  /** Ready things: the dialog shows them with their pictures and leaves nothing to choose. */
+  parts?: OrderPart[];
   /** Tells the page that a certificate's options were changed in the dialog. */
   onCertificate?: (variant: string, customDetail: string | null) => void;
 }

@@ -50,7 +50,7 @@ export function ShareButton({ product, name }: { product: Product; name: string 
       >
         {state === "busy" ? "Собираем картинку…" : "Показать близким"}
       </button>
-      <p className={cn("micro min-h-[1.2em]", state === "error" && "text-route-text")} aria-live="polite">
+      <p className={cn("micro min-h-[1.2em]", state === "error" && "text-error")} aria-live="polite">
         {messages[state]}
       </p>
     </div>

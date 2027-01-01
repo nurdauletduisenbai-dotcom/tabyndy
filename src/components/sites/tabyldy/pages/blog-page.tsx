@@ -41,7 +41,7 @@ function Articles() {
   );
 }
 
-const structuredData = blogData("Блог табылды", pages["/blog"].description, articles);
+const structuredData = blogData("Блог Magic Puzzle", pages["/blog"].description, articles);
 
 export function BlogPage() {
   return (

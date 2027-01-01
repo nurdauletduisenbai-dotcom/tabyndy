@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const title = "табылды · нашлось. Подарки для одного человека";
+const title = "Magic Puzzle. 3D-пазлы и подарки для одного человека";
 const description =
-  "Рельеф трассы марафона с именем и временем, фигурка по фото, каменная вершина с треком. Делаем в Алматы для одного человека. Превью до печати, оплата Kaspi.";
+  "3D-пазлы с местами Казахстана, рельеф трассы марафона с именем и временем, фигурка по фото, каменная вершина с треком. Делаем в Астане для одного человека. Превью до печати, оплата Kaspi.";
 
 export const metadata: Metadata = {
   // Social networks need full image addresses: set SITE_URL to the domain when building for the web.
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    siteName: "табылды",
+    siteName: "Magic Puzzle",
     locale: "ru_KZ",
     type: "website",
     images: [{ url: "/sites/tabyldy/og-default.png", width: 1200, height: 630 }],
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eceef0",
+  themeColor: "#dde7ea",
   colorScheme: "light",
   viewportFit: "cover",
 };

@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ClearAnswers } from "./clear-answers";
 import { PHONE, WHATSAPP } from "./lib/links";
+import { Logo } from "./logo";
 
-const facts = ["Превью до печати", "Перепечатаем при браке", "Делаем в Алматы", "Оплата Kaspi"];
+const facts = ["Превью до печати", "Перепечатаем при браке", "Делаем в Астане", "Оплата Kaspi"];
 
 const columns = [
   {
@@ -12,6 +12,7 @@ const columns = [
       { href: "/podarki", label: "Все подарки" },
       { href: "/podbor", label: "Подобрать подарок" },
       { href: "/brelki", label: "Брелоки" },
+      { href: "/pazly", label: "3D-пазлы" },
       { href: "/beg", label: "Карта забега" },
       { href: "/podarok-begunu", label: "Подарок бегуну" },
       { href: "/podarki/sertifikat", label: "Подарочный сертификат" },
@@ -83,15 +84,11 @@ export function SiteFooter() {
           <ClearAnswers />
         </div>
         <div className="flex items-end justify-between gap-6 border-t border-line pt-6">
-          <Image
-            src="/sites/tabyldy/brand/wordmark-descriptor.svg"
-            alt="табылды · нашлось · подарки для одного человека"
-            width={191}
-            height={40}
-            unoptimized
-            className="h-10 w-auto"
-          />
-          <span className="micro">Алматы</span>
+          <div className="flex items-center gap-4">
+            <Logo className="text-[1.375rem]" />
+            <span className="micro max-w-[20ch]">3D-пазлы и подарки для одного человека</span>
+          </div>
+          <span className="micro">Астана</span>
         </div>
       </div>
     </footer>

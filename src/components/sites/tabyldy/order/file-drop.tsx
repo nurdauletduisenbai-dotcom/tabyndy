@@ -2,7 +2,7 @@
 
 import { type DragEvent, type KeyboardEvent, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { MAX_FILE_MB, MAX_FILES } from "./order-draft";
+import { MAX_FILE_MB, MAX_FILES } from "./order-limits";
 
 interface FileDropProps {
   files: File[];

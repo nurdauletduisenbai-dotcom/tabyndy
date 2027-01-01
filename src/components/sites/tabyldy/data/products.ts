@@ -1,3 +1,4 @@
+import { PUZZLE_FROM } from "../puzzles/prices";
 import groupsJson from "./product-groups.json";
 import productsJson from "./products.json";
 import { RACE_MAP, races } from "./races";
@@ -48,8 +49,25 @@ const variants: Record<string, Variant[] | undefined> = variantsJson;
 
 const bySlug = new Map(products.map((product) => [product.slug, product]));
 
+/** Ordered from its own page, /pazly, and not listed in the catalogue. */
+export const puzzleProduct: Product = {
+  slug: "3d-pazl",
+  name: "3D-пазл",
+  short: "Казахстан, горы и города мира в объёме",
+  group: "puzzles",
+  tier: "mid",
+  price: PUZZLE_FROM,
+  priceFrom: true,
+  image: "/sites/tabyldy/puzzles/kazakhstan-3d-large.webp",
+  leadDays: 0,
+  when: "срок скажем в чате",
+  recipients: [],
+  inputs: [],
+  description: [],
+};
+
 export function getProduct(slug: string): Product {
-  const product = bySlug.get(slug);
+  const product = slug === puzzleProduct.slug ? puzzleProduct : bySlug.get(slug);
   if (!product) throw new Error(`Unknown product: ${slug}`);
   return product;
 }

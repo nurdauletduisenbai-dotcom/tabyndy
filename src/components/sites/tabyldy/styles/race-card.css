@@ -2,7 +2,7 @@
 
 .beg-hero {
   isolation: isolate;
-  background: linear-gradient(180deg, var(--plaster) 0%, #d7dadd 100%);
+  background: linear-gradient(180deg, var(--plaster) 0%, #d3e0e4 100%);
   padding-top: 12px;
   padding-bottom: 48px;
   position: relative;
@@ -34,7 +34,7 @@
   min-height: 250px;
   display: flex;
   position: sticky;
-  top: 0;
+  top: var(--header-h);
   box-shadow: 0 14px 18px -14px #3c301e47;
 }
 
@@ -108,7 +108,7 @@
     margin: 0;
     padding: 28px;
     position: sticky;
-    top: 24px;
+    top: calc(var(--header-h) + 24px);
   }
 
   .beg-route {

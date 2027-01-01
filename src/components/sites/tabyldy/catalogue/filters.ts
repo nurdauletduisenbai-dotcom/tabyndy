@@ -25,7 +25,7 @@ const shortLabels: Record<string, string | undefined> = {
   keychains: "Брелоки",
   lights: "Ночники",
   awards: "Награды",
-  almaty: "Из Алматы",
+  almaty: "Из Астаны",
 };
 
 export const groups = productGroups

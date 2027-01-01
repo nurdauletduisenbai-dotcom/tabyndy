@@ -44,7 +44,7 @@ const finishedSlide: Slide = {
 const isBeforeNewYear = (today: Date) => today.getMonth() === 11 && today.getDate() >= 15;
 
 function deliveryNote({ card, gora }: Variant) {
-  if (card) return "Картхолдер можно забрать в Алматы или получить курьером и почтой.";
+  if (card) return "Картхолдер можно забрать в Астане или получить курьером и почтой.";
   if (gora) return "Ссылку пришлём после оплаты, в часы работы: пн–сб 10:00–19:00.";
   return "Сертификат на сумму пришлём в чат сразу после оплаты, пн–сб 10:00–19:00.";
 }

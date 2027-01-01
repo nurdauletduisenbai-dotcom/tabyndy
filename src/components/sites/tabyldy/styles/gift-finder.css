@@ -137,7 +137,7 @@
     z-index: 20;
     padding-block: 8px;
     position: sticky;
-    top: 0;
+    top: var(--header-h);
   }
 
   .pod-fields {

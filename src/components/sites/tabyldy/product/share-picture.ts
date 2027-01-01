@@ -6,16 +6,16 @@ const LEFT = 72;
 const RIGHT = WIDTH - LEFT;
 const PHOTO = { x: LEFT, y: 150, width: RIGHT - LEFT, height: 760, radius: 28 };
 const COLORS = {
-  paper: "#eceef0",
-  plaster: "#dee1e4",
-  line: "#cdd1d5",
-  ink: "#14171a",
-  muted: "#565b61",
-  route: "#e5600f",
+  paper: "#eff4f5",
+  plaster: "#dde7ea",
+  line: "#c5d3d7",
+  ink: "#122f33",
+  muted: "#4a6165",
+  route: "#1b789e",
 };
-const WORDMARK = "/sites/tabyldy/brand/wordmark.svg";
-const WORDMARK_WIDTH = 248;
-const DOWNLOAD_NAME = "tabyldy-podarok.png";
+const WORDMARK = "/sites/tabyldy/brand/logo.svg";
+const WORDMARK_WIDTH = 330;
+const DOWNLOAD_NAME = "magic-puzzle-podarok.png";
 const MESSAGE = "Как вам? Хочу подарить.";
 
 export interface SharedGift {
@@ -130,7 +130,7 @@ export async function drawGift(gift: SharedGift): Promise<Blob> {
   context.fillStyle = COLORS.paper;
   context.fillRect(0, 0, WIDTH, HEIGHT);
 
-  if (wordmark) context.drawImage(wordmark.image, LEFT, 64, WORDMARK_WIDTH, wordmark.height);
+  if (wordmark) context.drawImage(wordmark.image, LEFT, 56, WORDMARK_WIDTH, wordmark.height);
   context.fillStyle = COLORS.ink;
   context.font = `500 32px ${font}`;
   context.textAlign = "right";
@@ -167,7 +167,7 @@ export async function drawGift(gift: SharedGift): Promise<Blob> {
   context.font = `400 26px ${font}`;
   context.fillStyle = COLORS.muted;
   context.textAlign = "right";
-  context.fillText("табылды · нашлось", RIGHT, 1270);
+  context.fillText("Magic Puzzle", RIGHT, 1270);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Empty picture"))), "image/png"),

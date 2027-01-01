@@ -91,7 +91,7 @@ export function GroupChips({ ref: bar, filters, due, onChange }: GroupChipsProps
   }, [active, hasDue]);
 
   return (
-    <div ref={bar} className="sticky top-0 z-20 bg-paper/95 backdrop-blur-md">
+    <div ref={bar} className="sticky top-(--header-h) z-20 bg-paper/95 backdrop-blur-md">
       {line && <RouteLine {...line} ring={false} draw="mount" delay={0.2} className="absolute top-0 left-0" />}
       <div className="wrap pt-6 pb-3">
         <div ref={row} className="chips chips-scroll md:flex-wrap" role="group" aria-label="Что показать">

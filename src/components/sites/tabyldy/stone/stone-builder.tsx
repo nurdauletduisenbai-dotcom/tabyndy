@@ -187,7 +187,7 @@ export function StoneBuilder() {
 
   return (
     <div className="grid items-start gap-x-6 md:grid-cols-12">
-      <div className="sticky top-0 z-20 -mx-[var(--margin)] bg-paper md:top-6 md:col-span-6 md:mx-0 lg:col-span-7">
+      <div className="sticky top-(--header-h) z-20 -mx-[var(--margin)] bg-paper md:top-[calc(var(--header-h)+1.5rem)] md:col-span-6 md:mx-0 lg:col-span-7">
         <div
           onDragOver={(event) => {
             event.preventDefault();
@@ -206,7 +206,7 @@ export function StoneBuilder() {
             route={route}
             priority
             sizes="(min-width: 768px) 1600px, 300vw"
-            className="h-[44svh] min-h-[280px] md:h-[min(80svh,720px)] md:rounded-tile"
+            className="h-[44svh] min-h-[280px] md:h-[min(86svh-var(--header-h),720px)] md:rounded-tile"
             onRelief={(key, next) => setBuilt({ key, relief: next })}
           >
             {isDraggedOver && <div className="gora-drop">Отпустите файл маршрута</div>}

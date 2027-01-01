@@ -4,6 +4,7 @@
 @import "../components/sites/tabyldy/styles/fonts.css";
 @import "../components/sites/tabyldy/styles/tokens.css";
 @import "../components/sites/tabyldy/styles/components.css";
+@import "../components/sites/tabyldy/styles/logo.css";
 @import "../components/sites/tabyldy/styles/new-year-bar.css";
 @import "../components/sites/tabyldy/styles/hero.css";
 @import "../components/sites/tabyldy/styles/date-field.css";
@@ -14,6 +15,7 @@
 @import "../components/sites/tabyldy/styles/greeting.css";
 @import "../components/sites/tabyldy/styles/iskra.css";
 @import "../components/sites/tabyldy/styles/keyring-stage.css";
+@import "../components/sites/tabyldy/styles/puzzle-studio.css";
 @import "../components/sites/tabyldy/styles/gift-finder.css";
 @import "../components/sites/tabyldy/styles/race-card.css";
 @import "../components/sites/tabyldy/styles/companies.css";
@@ -65,7 +67,7 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* tabyldy */
+  /* Magic Puzzle */
   --color-paper: var(--paper);
   --color-plaster: var(--plaster);
   --color-line: var(--line);
@@ -74,6 +76,7 @@
   --color-route: var(--route);
   --color-route-text: var(--route-text);
   --color-route-tint: var(--route-tint);
+  --color-error: var(--error);
   --radius-tile: var(--r);
   --radius-s: var(--r-s);
   --shadow-lift: var(--lift);
@@ -81,8 +84,8 @@
 }
 
 :root {
-  --background: #eceef0;
-  --foreground: #14171a;
+  --background: #eff4f5;
+  --foreground: #122f33;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);

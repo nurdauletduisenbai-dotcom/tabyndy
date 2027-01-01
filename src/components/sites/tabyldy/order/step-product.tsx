@@ -7,6 +7,7 @@ import { moveRadioWithArrows } from "../lib/radio-keys";
 import { SAMPLE_NAME } from "../lib/stored-answers";
 import { PriceLine } from "../price-line";
 import { CertificateOptions } from "./certificate-options";
+import { PartList } from "./part-list";
 import { type Order, type OrderDraft, withCustomDetail } from "./order-draft";
 
 /** The size preselected when switching from a sum to a mountain. */
@@ -90,6 +91,7 @@ function VariantChips({ order, onChange }: Pick<StepProductProps, "order" | "onC
 
 export function StepProduct({ order, onChange, onName }: StepProductProps) {
   const { product, variants, variant, isCertificate, forMountain, customDetail, engraving } = order;
+  if (order.parts.length) return <PartList parts={order.parts} total={order.price} when={order.term} />;
   const priced = isCertificate && variant ? { ...product, ...withCustomDetail(variant, customDetail) } : product;
 
   return (

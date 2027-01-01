@@ -26,7 +26,7 @@ export function pageMetadata(path: string): Metadata {
       title,
       description,
       url: path,
-      siteName: "табылды",
+      siteName: "Magic Puzzle",
       locale: "ru_KZ",
       type: type === "article" ? "article" : "website",
       images: [image ? { url: image, alt: imageAlt } : DEFAULT_IMAGE],

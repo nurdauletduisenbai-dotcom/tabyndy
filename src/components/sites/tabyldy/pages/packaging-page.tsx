@@ -17,7 +17,7 @@ function Intro() {
           Упаковка, которую <span className="accent">не&nbsp;выбросят.</span>
         </h1>
         <p className="lead m-0 max-w-[42ch]">
-          Коробки под ваш товар или подарок. По размеру, с логотипом. Печатаем в Алматы.
+          Коробки под ваш товар или подарок. По размеру, с логотипом. Печатаем в Астане.
         </p>
         <Link className="btn w-fit" href="/na-zakaz?idea=upakovka#brief">
           Описать упаковку
@@ -166,7 +166,7 @@ const service = serviceData({
   name: "Упаковка на заказ: печатные коробки",
   type: "3D-печать упаковки",
   path: "/upakovka",
-  onlyInAlmaty: true,
+  onlyInAstana: true,
   crumb: "Упаковка на заказ",
   parents: [{ name: "Компаниям", path: "/kompaniyam" }],
 });

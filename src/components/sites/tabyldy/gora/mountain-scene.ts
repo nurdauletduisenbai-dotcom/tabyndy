@@ -97,11 +97,11 @@ const SNAPSHOT_SIZE = 1440;
 function signPicture(context: CanvasRenderingContext2D, text: string) {
   context.font = `500 30px ${getComputedStyle(document.body).fontFamily}`;
   const width = Math.min(context.measureText(text).width + 56, SNAPSHOT_SIZE - 64);
-  context.fillStyle = "rgba(20, 23, 26, 0.72)";
+  context.fillStyle = "rgba(18, 47, 51, 0.72)";
   context.beginPath();
   context.roundRect(32, SNAPSHOT_SIZE - 100, width, 68, 34);
   context.fill();
-  context.fillStyle = "#eceef0";
+  context.fillStyle = "#eff4f5";
   context.fillText(text, 60, SNAPSHOT_SIZE - 56, SNAPSHOT_SIZE - 120);
 }
 
@@ -414,7 +414,7 @@ export function createMountainScene(stage: HTMLElement, options: SceneOptions): 
       const side = SNAPSHOT_SIZE * scale;
       context.drawImage(photo, left * scale, top * scale, side, side, 0, 0, SNAPSHOT_SIZE, SNAPSHOT_SIZE);
       context.drawImage(canvas, 0, 0);
-      signPicture(context, `табылды · ${label}`);
+      signPicture(context, `Magic Puzzle · ${label}`);
       render();
       return new Promise((resolve) => picture.toBlob(resolve, "image/jpeg", 0.92));
     },

@@ -57,17 +57,19 @@ interface BottomBarProps {
   /** Leads to a page or a section; without it the button calls `onAction`. */
   href?: string;
   onAction?: () => void;
+  /** Hides the bar over a section with a button of its own: "#zakaz". */
+  hideOver?: string;
   /** Shows the price and term on the left. */
   product?: Pick<Product, "price" | "priceFrom" | "unit" | "leadDays" | "when">;
   when?: string;
 }
 
 /** Phone-only bar with the page's main action. Steps aside for the keyboard and the order dialog. */
-export function BottomBar({ label, href, onAction, product, when }: BottomBarProps) {
+export function BottomBar({ label, href, onAction, hideOver, product, when }: BottomBarProps) {
   const bar = useRef<HTMLDivElement>(null);
   const typing = useSyncExternalStore(subscribeToFocus, isTyping, () => false);
   const { isOpen } = useOrder();
-  const targetVisible = useTargetOnScreen(href, bar);
+  const targetVisible = useTargetOnScreen(href ?? hideOver, bar);
   const hidden = typing || isOpen || targetVisible;
   const oneLine = (when ?? product?.when ?? "").length <= LONG_TERM;
 

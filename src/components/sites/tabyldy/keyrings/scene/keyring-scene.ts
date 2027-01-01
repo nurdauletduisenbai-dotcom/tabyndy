@@ -441,12 +441,12 @@ export function createKeyringScene(container: HTMLElement, { still, onUse, onSay
       renderer.setSize(SIZE, SIZE, false);
       placeCamera(SIZE, SIZE);
       renderer.render(scene, camera);
-      context.fillStyle = "#dee1e4";
+      context.fillStyle = "#dde7ea";
       context.fillRect(0, 0, SIZE, SIZE);
       context.drawImage(canvas, 0, 0);
       context.font = `500 28px ${getComputedStyle(document.body).fontFamily}`;
-      context.fillStyle = "#565b61";
-      context.fillText(`табылды · ${label}`, 40, SIZE - 40, SIZE - 80);
+      context.fillStyle = "#4a6165";
+      context.fillText(`Magic Puzzle · ${label}`, 40, SIZE - 40, SIZE - 80);
       render();
       return new Promise((resolve) => picture.toBlob(resolve, "image/jpeg", 0.92));
     },

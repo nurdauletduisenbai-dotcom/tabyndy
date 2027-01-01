@@ -153,7 +153,7 @@ export function FinderResults({
       {best ? (
         <>
           <div className="grid gap-2" aria-live="polite">
-            {!isAsking && <FoundMark size="medium" />}
+            {!isAsking && <FoundMark word="Нашлось" size="medium" />}
             <p className="t-3">{summary}</p>
           </div>
           <BestGift key={best.product.slug} match={best} due={due} />

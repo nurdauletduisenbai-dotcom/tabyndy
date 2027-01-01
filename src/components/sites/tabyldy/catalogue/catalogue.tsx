@@ -95,9 +95,10 @@ export function Catalogue({ tiles }: { tiles: Record<string, ReactNode> }) {
     if (!byVisitor.current || !bar.current || !grid.current) return;
     byVisitor.current = false;
     const top = grid.current.getBoundingClientRect().top;
-    const { offsetHeight } = bar.current;
-    if (top < offsetHeight) {
-      window.scrollTo({ top: window.scrollY + top - offsetHeight, behavior: scrollBehavior() });
+    // The chips stick below the header.
+    const clear = parseFloat(getComputedStyle(bar.current).top) + bar.current.offsetHeight;
+    if (top < clear) {
+      window.scrollTo({ top: window.scrollY + top - clear, behavior: scrollBehavior() });
     }
   }, [view]);
 

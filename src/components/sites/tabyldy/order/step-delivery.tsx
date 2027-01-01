@@ -58,7 +58,7 @@ function DueHint({ order, byPost, onClose }: DueHintProps) {
     return (
       <span className="field-error">
         {byPost && ready <= due
-          ? `Почтой не успеем: придёт к ${formatDay(arrives)}. Самовывоз или курьер по Алматы успеют.`
+          ? `Почтой не успеем: придёт к ${formatDay(arrives)}. Самовывоз или курьер по Астане успеют.`
           : `К этому дню не успеем, ближайший ${formatDay(arrives)}. Можно написать нам, подумаем вместе.`}{" "}
         <InTimeLink due={due} onClose={onClose} />
       </span>
@@ -68,7 +68,7 @@ function DueHint({ order, byPost, onClose }: DueHintProps) {
   if (ready && arrives) {
     hint = byPost
       ? `Готово к ${formatDay(ready)}, почтой придёт к ${formatDay(arrives)}.`
-      : `Готово к ${formatDay(ready)}. Превью и доставка по Алматы уже внутри.`;
+      : `Готово к ${formatDay(ready)}. Превью и доставка по Астане уже внутри.`;
   }
   return <span className="field-hint">{hint}</span>;
 }
@@ -133,7 +133,7 @@ export function StepDelivery({
               id="order-city"
               value={draft.city}
               maxLength={40}
-              placeholder="Астана"
+              placeholder="Алматы"
               onChange={(event) => onChange({ city: event.target.value })}
             />
           </div>

@@ -191,7 +191,7 @@ function Groups() {
 }
 
 const list = listData(
-  "Брелоки на заказ в Алматы",
+  "Брелоки на заказ в Астане",
   keyrings.map(({ slug }) => getProduct(slug)),
   [{ name: "Брелоки", path: "/brelki" }],
 );

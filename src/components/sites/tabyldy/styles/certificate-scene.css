@@ -17,7 +17,7 @@
   content: "";
   border-radius: inherit;
   pointer-events: none;
-  border: 1px solid #14171a1f;
+  border: 1px solid #122f331f;
   position: absolute;
   inset: 0;
 }
@@ -89,7 +89,7 @@
   z-index: 4;
   color: var(--paper);
   white-space: nowrap;
-  background: #14171ac7;
+  background: #122f33c7;
   border-radius: 99px;
   padding: 5px 11px;
   font-size: .8125rem;
@@ -137,7 +137,7 @@
   margin: 0 -4px 6px;
   padding: 8px 4px;
   position: sticky;
-  top: 0;
+  top: var(--header-h);
 }
 
 .cs-slim .cs-win {

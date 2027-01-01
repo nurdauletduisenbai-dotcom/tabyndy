@@ -3,19 +3,19 @@
 import { useSyncExternalStore } from "react";
 import { formatDays } from "./lib/dates";
 
-const ALMATY_OFFSET_MS = 5 * 3600 * 1000;
+const ASTANA_OFFSET_MS = 5 * 3600 * 1000;
 
 const everySecond = (notify: () => void) => {
   const timer = window.setInterval(notify, 1000);
   return () => window.clearInterval(timer);
 };
 
-/** Seconds until midnight on 31 December in Almaty; 0 all through January. */
+/** Seconds until midnight on 31 December in Astana; 0 all through January. */
 function secondsLeft() {
   const now = Date.now();
-  const almaty = new Date(now + ALMATY_OFFSET_MS);
-  if (almaty.getUTCMonth() === 0) return 0;
-  return Math.max(0, Math.ceil((Date.UTC(almaty.getUTCFullYear(), 11, 31, 19) - now) / 1000));
+  const astana = new Date(now + ASTANA_OFFSET_MS);
+  if (astana.getUTCMonth() === 0) return 0;
+  return Math.max(0, Math.ceil((Date.UTC(astana.getUTCFullYear(), 11, 31, 19) - now) / 1000));
 }
 
 const two = (value: number) => String(value).padStart(2, "0");

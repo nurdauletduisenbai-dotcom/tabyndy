@@ -3,7 +3,7 @@
 .hero {
   --hz: 64%;
   isolation: isolate;
-  background: linear-gradient(180deg, var(--plaster) 0%, #d8dadc 60%, #d1d3d5 100%);
+  background: linear-gradient(180deg, var(--plaster) 0%, #d5e1e5 60%, #cddbe0 100%);
   grid-template-columns: var(--margin) minmax(0, 1fr) var(--margin);
   grid-template-areas: ". head ." ". lead ." "stage stage stage" ". ctl ." ". chips .";
   padding-top: 12px;
@@ -215,7 +215,7 @@
   border-radius: 2px;
   width: 100%;
   height: 100%;
-  box-shadow: 0 2px 3px #14171a33,14px 22px 26px -10px #28201657,40px 60px 70px -24px #3c32234d;
+  box-shadow: 0 2px 3px #122f3333,14px 22px 26px -10px #28201657,40px 60px 70px -24px #3c32234d;
 }
 .hero-photo {
   aspect-ratio: 928/1152;

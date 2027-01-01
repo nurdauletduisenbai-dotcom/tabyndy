@@ -78,7 +78,7 @@ export function LoadingScreen({ name, isReady, onEnd }: LoadingScreenProps) {
       aria-valuemax={100}
       aria-valuenow={percent}
     >
-      <p className="dar-brand">табылды</p>
+      <p className="dar-brand">Magic Puzzle</p>
       <div>
         <p className="dar-load-n" data-full={percent === 100 || undefined}>
           {percent}

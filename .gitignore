@@ -16,6 +16,10 @@ dist/
 .env.test.local
 .env.production.local
 
+# Firebase keys: whoever has one can read every order
+firebase-key*.json
+*-firebase-adminsdk-*.json
+
 # Debug
 npm-debug.log*
 yarn-debug.log*

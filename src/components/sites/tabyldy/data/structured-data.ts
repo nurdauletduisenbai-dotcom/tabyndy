@@ -4,7 +4,7 @@ import { type Product, productGroups } from "./products";
 const organization = {
   "@type": "Organization",
   "@id": `${LIVE_SITE}/#org`,
-  name: "табылды",
+  name: "Magic Puzzle",
   url: LIVE_SITE,
   logo: { "@type": "ImageObject", url: `${LIVE_SITE}/brand/logo-512.png`, width: 512, height: 512 },
 };
@@ -18,10 +18,9 @@ const graph = (...items: object[]) => ({ "@context": "https://schema.org", "@gra
 export const siteData = graph(
   {
     ...organization,
-    alternateName: "tabyldy",
     description:
-      "Персональные подарки с 3D-печатью: рельефы трасс, фигурки по фото, каменные вершины. Делаем в Алматы.",
-    address: { "@type": "PostalAddress", addressLocality: "Алматы", addressCountry: "KZ" },
+      "Персональные подарки с 3D-печатью: рельефы трасс, фигурки по фото, каменные вершины. Делаем в Астане.",
+    address: { "@type": "PostalAddress", addressLocality: "Астана", addressCountry: "KZ" },
     areaServed: { "@type": "Country", name: "Казахстан" },
     contactPoint: [
       { url: WHATSAPP, telephone: PHONE.href.replace("tel:", "") },
@@ -36,7 +35,7 @@ export const siteData = graph(
   {
     "@type": "WebSite",
     "@id": `${LIVE_SITE}/#website`,
-    name: "табылды",
+    name: "Magic Puzzle",
     url: LIVE_SITE,
     inLanguage: "ru",
     publisher: organization,
@@ -85,7 +84,7 @@ interface Service {
   description?: string;
   path: string;
   /** Leave out when the service is offered in all of Kazakhstan. */
-  onlyInAlmaty?: boolean;
+  onlyInAstana?: boolean;
   /** Page name in the breadcrumbs, when it differs, and the pages above it. */
   crumb?: string;
   parents?: Crumb[];
@@ -102,9 +101,9 @@ interface BatchOffer {
 }
 
 export function serviceData(service: Service) {
-  const { name, type, description, path, onlyInAlmaty, crumb = name, parents = [], offers } = service;
+  const { name, type, description, path, onlyInAstana, crumb = name, parents = [], offers } = service;
   const url = `${LIVE_SITE}${path}`;
-  const almaty = { "@type": "City", name: "Алматы" };
+  const astana = { "@type": "City", name: "Астана" };
   return graph(
     {
       "@type": "Service",
@@ -113,7 +112,7 @@ export function serviceData(service: Service) {
       serviceType: type,
       description,
       provider: organization,
-      areaServed: onlyInAlmaty ? almaty : [almaty, { "@type": "Country", name: "Казахстан" }],
+      areaServed: onlyInAstana ? astana : [astana, { "@type": "Country", name: "Казахстан" }],
       url,
       ...(offers && {
         audience: { "@type": "BusinessAudience", name: "Компании" },
@@ -242,7 +241,7 @@ export function productData(product: Product) {
       url,
       sku: product.slug,
       category: productGroups.find(({ id }) => id === product.group)?.label,
-      brand: { "@type": "Brand", name: "табылды" },
+      brand: { "@type": "Brand", name: "Magic Puzzle" },
       ...(!product.soon && {
         image: [product.image, product.image2].filter((image) => image !== undefined).map(pictureUrl),
         offers: {

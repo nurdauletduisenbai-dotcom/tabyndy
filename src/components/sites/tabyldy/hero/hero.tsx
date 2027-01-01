@@ -192,7 +192,7 @@ export function Hero() {
       </LayoutGroup>
 
       <p className="hero-lead lead">
-        Подарки с именем, 3D-печать в Алматы.{" "}
+        Подарки с именем, 3D-печать в Астане.{" "}
         <span className="whitespace-nowrap">От {lowestPrice}.</span> Впишите имя и увидите вещь до печати.
       </p>
 

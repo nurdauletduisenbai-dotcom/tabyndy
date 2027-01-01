@@ -21,12 +21,12 @@ function Intro() {
         </h1>
         <div className="grid content-start justify-items-start gap-6 md:col-start-1 md:self-start">
           <p className="lead m-0">
-            3D-печать на заказ в Алматы. Любая идея, любое количество. В ответ бесплатно: грубый макет и цена.
+            3D-печать на заказ в Астане. Любая идея, любое количество. В ответ бесплатно: грубый макет и цена.
           </p>
           <a className="btn" href="#brief">
             Описать идею
           </a>
-          <p className="small m-0">Детальную модель покажем до печати. Делаем сами, в Алматы.</p>
+          <p className="small m-0">Детальную модель покажем до печати. Делаем сами, в Астане.</p>
         </div>
         <div className="md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
           <div className="relative aspect-[4/5] overflow-hidden rounded-tile bg-paper shadow-stage">
@@ -62,7 +62,7 @@ const steps = [
   {
     number: "05",
     title: "Заберите.",
-    text: "Самовывоз в Алматы, курьер или почта по Казахстану. Остаток при получении или перед отправкой почтой.",
+    text: "Самовывоз в Астане, курьер или почта по Казахстану. Остаток при получении или перед отправкой почтой.",
   },
 ];
 
@@ -92,7 +92,7 @@ function Steps() {
 
 function Brief() {
   return (
-    <section id="brief" className="section scroll-mt-4 border-t border-line" aria-labelledby="brief-h">
+    <section id="brief" className="section border-t border-line" aria-labelledby="brief-h">
       <div className="wrap grid gap-10">
         <div className="grid max-w-[60ch] gap-3">
           <h2 id="brief-h" className="t-1 m-0">
@@ -321,7 +321,7 @@ function Questions() {
             {
               question: "Как забрать?",
               answer:
-                "Самовывоз в Алматы или курьер по городу от 1\u00a0500\u00a0₸. Почтой по Казахстану от 2\u00a0000\u00a0₸, 3–4\u00a0дня.",
+                "Самовывоз в Астане или курьер по городу от 1\u00a0500\u00a0₸. Почтой по Казахстану от 2\u00a0000\u00a0₸, 3–4\u00a0дня.",
             },
           ]}
         />

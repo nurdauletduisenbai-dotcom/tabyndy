@@ -24,7 +24,7 @@ import { firstStep, isAnswered, type Step, stepsFor } from "./steps";
 import { useQueryInAddress } from "./use-query-in-address";
 
 /** Room kept above and below the open question when deciding whether to scroll to it. */
-const CLEAR_TOP = 60;
+const CLEAR_TOP = 124;
 const CLEAR_BOTTOM = 90;
 
 const scrollBehavior = (): ScrollBehavior =>

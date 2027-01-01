@@ -221,7 +221,7 @@ export function NightGreeting() {
 
       {step === "hello" && !isLoading && (
         <div className="dar-hello">
-          <p className="dar-brand">табылды</p>
+          <p className="dar-brand">Magic Puzzle</p>
           <h1 className="dar-title">
             <strong style={{ "--n": Math.max(name.length + 1, 4) } as CSSProperties}>{name},</strong>
             <em>под Новый год тебе подарили гору.</em>

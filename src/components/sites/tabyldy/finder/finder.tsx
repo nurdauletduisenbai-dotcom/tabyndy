@@ -92,7 +92,7 @@ export function Finder() {
   const chooseRecipient = (id: RecipientId) => setWho(who === id ? "" : id);
 
   return (
-    <section id="podbor" className="section scroll-mt-16" aria-labelledby="finder-title">
+    <section id="podbor" className="section" aria-labelledby="finder-title">
       <div className="wrap grid gap-8 md:grid-cols-12 md:gap-6">
         <div className="grid content-start gap-3 md:col-span-4">
           <h2 id="finder-title" className="t-2 max-w-[12ch]">

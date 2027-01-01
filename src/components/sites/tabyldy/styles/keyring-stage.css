@@ -14,7 +14,7 @@
   isolation: isolate;
   user-select: none;
   -webkit-touch-callout: none;
-  background: radial-gradient(120% 90% at 32% 12%,#eef0f2 0%,#dee1e4 52%,#ccd1d6 100%);
+  background: radial-gradient(120% 90% at 32% 12%,#eef0f2 0%,#dde7ea 52%,#ccd1d6 100%);
   overflow: hidden;
 }
 
@@ -189,5 +189,5 @@
   width: 100%;
   height: 100%;
   display: block;
-  box-shadow: inset 0 0 0 1px #14171a29;
+  box-shadow: inset 0 0 0 1px #122f3329;
 }

@@ -91,7 +91,7 @@
   color: var(--paper);
   font-size: var(--fs-micro);
   white-space: nowrap;
-  background: #14171abd;
+  background: #122f33bd;
   align-items: center;
   gap: 8px;
   padding: 0 14px;
@@ -122,7 +122,7 @@ button.gora-pill {
   border: 2px dashed var(--paper);
   color: var(--paper);
   pointer-events: none;
-  background: #14171a99;
+  background: #122f3399;
   place-items: center;
   font-weight: 600;
   display: grid;

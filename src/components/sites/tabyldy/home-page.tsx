@@ -6,6 +6,7 @@ import { GoraBand } from "./sections/gora-band";
 import { HowToOrder } from "./sections/how-to-order";
 import { Keyrings } from "./sections/keyrings";
 import { MoreWays } from "./sections/more-ways";
+import { Puzzles } from "./sections/puzzles";
 
 export function HomePage() {
   return (
@@ -16,6 +17,7 @@ export function HomePage() {
       <HowToOrder />
       <GoraBand />
       <Keyrings />
+      <Puzzles />
       <MoreWays />
       <BottomBar href="#podbor" label="Подобрать подарок" />
     </main>

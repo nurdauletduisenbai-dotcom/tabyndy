@@ -28,7 +28,7 @@ function Intro() {
           <div className="grid justify-items-start gap-5 md:col-span-5 md:pl-6">
             <p className="lead m-0">
               Фигурка директора, степлер с логотипом, макет завода. Вы придумываете, мы печатаем. От 10 штук
-              до тысяч, в Алматы.
+              до тысяч, в Астане.
             </p>
             <a
               className="link font-semibold max-md:hidden"
@@ -183,7 +183,7 @@ function Examples() {
 
 function Prices() {
   return (
-    <section id="ceny" className="section scroll-mt-4 border-t border-line" aria-labelledby="price-h">
+    <section id="ceny" className="section border-t border-line" aria-labelledby="price-h">
       <div className="wrap grid gap-10">
         <div className="grid gap-3">
           <h2 id="price-h" className="t-2 m-0">
@@ -236,7 +236,7 @@ function Prices() {
 
 function Quote() {
   return (
-    <section id="zayavka" className="section scroll-mt-4 border-t border-line" aria-labelledby="form-h">
+    <section id="zayavka" className="section border-t border-line" aria-labelledby="form-h">
       <div className="wrap grid gap-10">
         <div className="grid max-w-[60ch] gap-3">
           <h2 id="form-h" className="t-1 m-0">
@@ -256,7 +256,7 @@ const steps = [
   { title: "Напишите задачу.", text: "Повод, количество, дата. Логотип в любом формате." },
   { title: "Получите цену и дату.", text: "Вместе с грубым макетом. Бесплатно." },
   { title: "Утвердите макет.", text: "Правим, пока не скажете «да»." },
-  { title: "Проверьте первую штуку.", text: "Пришлём фото образца или отдадим в руки в Алматы." },
+  { title: "Проверьте первую штуку.", text: "Пришлём фото образца или отдадим в руки в Астане." },
   { title: "Заберите тираж.", text: "Именные вещи упакуем по одной, чтобы раздать без путаницы." },
 ];
 
@@ -314,7 +314,7 @@ const advantages = [
 ];
 
 const options = [
-  { className: "us", title: "табылды" },
+  { className: "us", title: "Magic Puzzle" },
   { title: "Сувенир из каталога" },
   { title: "Литьё в форму" },
 ];
@@ -398,7 +398,7 @@ function Advantages() {
               {comparison.map(({ title, ours, catalogue, moulding }) => (
                 <tr key={title}>
                   <th scope="row">{title}</th>
-                  <td data-l="табылды" className="us">
+                  <td data-l="Magic Puzzle" className="us">
                     {ours}
                   </td>
                   <td data-l="Сувенир из каталога">{catalogue}</td>
@@ -414,8 +414,8 @@ function Advantages() {
 }
 
 const deliveries = [
-  { title: "Самовывоз, Алматы", text: "0 ₸. Адрес и время договорим в WhatsApp." },
-  { title: "Курьер по Алматы", text: "От 1 500 ₸, в день готовности или на следующий." },
+  { title: "Самовывоз, Астана", text: "0 ₸. Адрес и время договорим в WhatsApp." },
+  { title: "Курьер по Астане", text: "От 1 500 ₸, в день готовности или на следующий." },
   { title: "По Казахстану", text: "Почтой от 2 000 ₸, 3–4 дня. Большую партию посчитаем отдельно." },
   {
     title: "Если что-то не так",
@@ -445,7 +445,7 @@ function Questions() {
             {
               question: "Что вы делаете для бизнеса (B2B)?",
               answer:
-                "Почти всё, что можно напечатать на 3D-принтере: корпоративные подарки, фигурки сотрудников, мерч с логотипом, награды, макеты зданий, упаковку, корпуса и детали. Печатаем в Алматы.",
+                "Почти всё, что можно напечатать на 3D-принтере: корпоративные подарки, фигурки сотрудников, мерч с логотипом, награды, макеты зданий, упаковку, корпуса и детали. Печатаем в Астане.",
             },
             {
               question: "А если нашей идеи нет в примерах?",

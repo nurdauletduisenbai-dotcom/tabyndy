@@ -45,7 +45,7 @@ export interface StudioScene {
   dispose: () => void;
 }
 
-const BACKGROUND = "#dee1e4";
+const BACKGROUND = "#dde7ea";
 /** Above this many pieces light models are used. */
 const DETAILED_UP_TO = 60;
 /** Names in a mixed batch bigger than one of each. */

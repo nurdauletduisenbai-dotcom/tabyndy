@@ -214,7 +214,7 @@ function StudioForm({ initial }: { initial: Setup }) {
     });
 
   let logoNote: ReactNode = "Пока здесь наш знак. Файл остаётся в вашем браузере.";
-  if (problem) logoNote = <span className="text-route-text">{problem}</span>;
+  if (problem) logoNote = <span className="text-error">{problem}</span>;
   else if (logo || company) logoNote = "Это превью. Файл остаётся в вашем браузере.";
 
   return (
