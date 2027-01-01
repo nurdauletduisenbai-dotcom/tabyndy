@@ -6,7 +6,7 @@ import { type Pick, pickKey, pickName } from "../gora/pick";
 import { readRoute, ROUTE_FILES } from "../stone/route-file";
 
 const NO_ROUTE = "В файле нет точек маршрута. Подойдёт GPX, TCX или KML.";
-const SIZE_NOTE = "В подарке гора 12 × 12 см, высота 7 см, на каменной плите.";
+const SIZE_NOTE = "На экране гора 12 × 12 см, высота 7 см, на каменной плите.";
 
 const formatHeight = (metres: number) => String(metres).replace(/\B(?=(\d{3})+$)/g, "\u00a0");
 

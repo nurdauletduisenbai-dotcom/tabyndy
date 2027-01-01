@@ -64,7 +64,7 @@ export function MountainSearch({ onPick, onBack }: MountainSearchProps) {
             <p className="small">{text.trim()}: в списке пока нет. Напишите нам, соберём её вручную.</p>
             <a
               className="link w-fit py-2 font-medium"
-              href={whatsappWith(`Здравствуйте! Хочу подарить гору, которой нет в списке: ${text.trim()}`)}
+              href={whatsappWith(`Здравствуйте! Хочу гору, которой нет в списке: ${text.trim()}`)}
               target="_blank"
               rel="noopener noreferrer"
             >

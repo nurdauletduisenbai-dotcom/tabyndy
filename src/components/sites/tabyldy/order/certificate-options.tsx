@@ -90,7 +90,7 @@ export function CertificateOptions({
       {withCard && withoutCard && (
         <PricedSwitch
           title="Картхолдер"
-          text="Открытка из пластика с QR внутри. Без него пришлём ссылку и QR."
+          text="Открытка из пластика с сертификатом внутри. Без него пришлём сертификат в WhatsApp."
           price={`+${formatPrice({ price: withCard.price - withoutCard.price })}`}
           checked={!!variant.card}
           onChange={(checked) => onVariant((checked ? withCard : withoutCard).id)}

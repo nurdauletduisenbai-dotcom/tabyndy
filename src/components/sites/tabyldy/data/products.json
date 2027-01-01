@@ -541,11 +541,11 @@
   {
     "slug": "sertifikat",
     "name": "Подарочный сертификат",
-    "short": "На сумму от {{sertifikat.5}}, вещь человек выберет сам. Или на гору с интерактивным видеопоздравлением, от {{kamennaya-vershina.normal}}",
+    "short": "На сумму от {{sertifikat.5}}, вещь человек выберет сам. Или на гору, от {{kamennaya-vershina.normal}}",
     "group": "cert",
     "tier": "entry",
     "priceFrom": true,
-    "image": "/sites/tabyldy/img/gen/sertifikat-iskra.jpg",
+    "image": "/sites/tabyldy/img/gen/sertifikat-otkrytka.jpg",
     "recipients": [
       "mom",
       "dad",
@@ -591,11 +591,10 @@
       "text"
     ],
     "asks": [
-      "Имя того, кому дарите",
-      "Для горы: видео и записка, по желанию"
+      "Имя того, кому дарите"
     ],
     "description": [
-      "Сертификат на гору: личная страница с интерактивным видеопоздравлением, в ней имя, ваше видео и записка. Там же человек выбирает гору, а мы её делаем. Размер выбираете вы: 12 × 12 см высотой 5 см за {{kamennaya-vershina.normal}} или 7 см за {{kamennaya-vershina.tall}}, большая 18,5 × 18,5 см за {{kamennaya-vershina.big}}. Это цена со ссылкой и QR, с картхолдером, открыткой из пластика, на {{sertifikat.card}} дороже. Свою деталь на горе, например флажок, добавим от {{sertifikat.detail}}.",
+      "Сертификат на гору: человек сам выбирает гору и пишет нам в WhatsApp, а мы её делаем. Размер выбираете вы: 12 × 12 см высотой 5 см за {{kamennaya-vershina.normal}} или 7 см за {{kamennaya-vershina.tall}}, большая 18,5 × 18,5 см за {{kamennaya-vershina.big}}. Это цена электронного сертификата, с картхолдером, открыткой из пластика, на {{sertifikat.card}} дороже. Свою деталь на горе, например флажок, добавим от {{sertifikat.detail}}.",
       "Сертификат на сумму: {{sertifikat.5}}, {{sertifikat.10}}, {{sertifikat.20}} или {{sertifikat.e35}} на любую вещь с сайта. Пришлём в WhatsApp или на e-mail сразу после оплаты, в часы работы: пн–сб 10:00–19:00.",
       "На картинке 3D-модель открытки."
     ]

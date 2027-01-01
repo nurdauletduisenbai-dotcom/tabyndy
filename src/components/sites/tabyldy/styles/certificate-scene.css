@@ -37,8 +37,7 @@
 
 .cs-gora,
 .cs-flag,
-.cs-kh,
-.cs-tel {
+.cs-kh {
   position: absolute;
 }
 
@@ -79,10 +78,6 @@
   opacity: 1;
   transition: opacity .2s, transform .56s var(--ease-pop);
   transform: none;
-}
-
-.cs-tel {
-  z-index: 3;
 }
 
 .cs-tag {

@@ -446,3 +446,11 @@
     transition: none;
   }
 }
+
+@media (max-width:359.98px) {
+  .pz-place {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}

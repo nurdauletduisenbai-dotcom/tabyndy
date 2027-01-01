@@ -21,7 +21,6 @@ function Intro() {
           Больше всего любим задачи, за которые никто не берётся. Отдела продаж у нас нет: ваше сообщение
           сразу попадает в мастерскую.
         </p>
-        <p className="mt-6 font-semibold">Ермурат и друзья</p>
       </div>
       <div className="grid grid-cols-2 items-start gap-4 md:col-span-5">
         <figure className="grid gap-3">

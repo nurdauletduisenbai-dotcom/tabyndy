@@ -20,7 +20,6 @@ const mountains: MountainPicture[] = [
   { id: "45", box: [40.36, 56.08, 59.64, 20.94], flag: [61.57, 49.97, 7.57, 7.12], width: 33.29, height: 12.45 },
   { id: "110", box: [31.93, 50.51, 68.07, 46.49], flag: [64.21, 43.17, 8.86, 8.62], width: 49.07, height: 18.02 },
 ];
-const PHONE: Box = [77.43, 53.83, 22.57, 46.17];
 const CARD: Box = [26.79, 64.7, 65.36, 24.58];
 /** Where every mountain stands on the shelf. */
 const BASE = { x: 57.75, y: 68.69 };
@@ -40,7 +39,7 @@ interface CertificateSceneProps {
   wide?: boolean;
 }
 
-/** A mountain of the chosen size in a room, next to a mug and a phone with the greeting. */
+/** A mountain of the chosen size in a room, next to a mug. */
 export function CertificateScene({ variant, withFlag, wide = false }: CertificateSceneProps) {
   const base = getVariants("sertifikat").find(({ gora, card }) => gora === variant.gora && !card);
   const shown = mountains.find(({ id }) => id === base?.id) ?? mountains[0];
@@ -112,15 +111,6 @@ export function CertificateScene({ variant, withFlag, wide = false }: Certificat
               draggable={false}
             />
           </div>
-          <div className="cs-tel" style={place(PHONE)}>
-            <Image
-              src="/sites/tabyldy/img/cert/tel.webp"
-              alt=""
-              fill
-              sizes={sizesOf(PHONE)}
-              draggable={false}
-            />
-          </div>
           <span
             className="cs-tag cs-own"
             data-on={withFlag || undefined}
@@ -133,7 +123,7 @@ export function CertificateScene({ variant, withFlag, wide = false }: Certificat
       </div>
       <figcaption className="micro">Так это выглядит, картинка. Кружка 9,5 см.</figcaption>
       <p className="sr-only" aria-live="polite">
-        На картинке гора {size} рядом с кружкой и телефон с открыткой
+        На картинке гора {size} рядом с кружкой
         {variant.card && ", картхолдер"}
         {withFlag && ", на вершине для примера человечек с флажком"}.
       </p>

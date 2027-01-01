@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SITE } from "@/components/sites/tabyldy/data/site-address";
 import "./globals.css";
 
 const title = "Magic Puzzle. 3D-пазлы и подарки для одного человека";
@@ -6,8 +7,8 @@ const description =
   "3D-пазлы с местами Казахстана, рельеф трассы марафона с именем и временем, фигурка по фото, каменная вершина с треком. Делаем в Астане для одного человека. Превью до печати, оплата Kaspi.";
 
 export const metadata: Metadata = {
-  // Social networks need full image addresses: set SITE_URL to the domain when building for the web.
-  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  // Social networks need full image addresses.
+  metadataBase: new URL(SITE),
   title,
   description,
   openGraph: {

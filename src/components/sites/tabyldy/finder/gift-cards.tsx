@@ -3,9 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { hasGreeting } from "../data/products";
 import { RACE_MAP } from "../data/races";
-import { GreetingBadge } from "../greeting/greeting-badge";
 import { keyringBySlug } from "../keyrings/keyrings";
 import { formatDay } from "../lib/dates";
 import type { GiftMatch } from "../lib/match-gifts";
@@ -89,7 +87,6 @@ export function BestGift({ match, due }: MatchProps) {
           {note && <span className="small">{note}</span>}
           <span className="small">{need}</span>
         </div>
-        {hasGreeting(product.slug) && <GreetingBadge className="w-fit" />}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           {setup ? (
             <Link href={address} className="btn">

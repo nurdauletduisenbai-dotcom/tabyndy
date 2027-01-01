@@ -10,10 +10,10 @@ export interface Receipt {
   unsent: string[];
 }
 
-function nextSteps({ isCertificate, customDetail, forMountain }: Order) {
+function nextSteps({ isCertificate, customDetail }: Order) {
   if (!isCertificate) return "Сначала превью. Предоплата 50 % через Kaspi, когда превью понравится.";
   const price = customDetail === null ? "" : "Скажем точную цену. ";
-  return `${price}Оплата через Kaspi, потом ${forMountain ? "пришлём вашу личную ссылку" : "пришлём сертификат"}.`;
+  return `${price}Оплата через Kaspi, потом пришлём сертификат.`;
 }
 
 export function StepDone({ order, phone, receipt }: { order: Order; phone: string; receipt: Receipt }) {

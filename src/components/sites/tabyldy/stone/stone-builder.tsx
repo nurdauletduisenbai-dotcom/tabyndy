@@ -21,12 +21,12 @@ import {
   type StoneSetup,
 } from "../gora/pick";
 import type { Relief } from "../gora/relief";
-import { GreetingBadge } from "../greeting/greeting-badge";
 import { useSearch } from "../lib/search";
 import { capitalize, keepPrepositions } from "../lib/typography";
 import { useOrder } from "../order/order-context";
 import type { OrderRow } from "../order/order-draft";
 import { PriceLine } from "../price-line";
+import { WakeMountainLink } from "../wake-mountain-link";
 import { PeakSearch } from "./peak-search";
 import { readRoute, ROUTE_FILES } from "./route-file";
 import { ShareSetup } from "./share-setup";
@@ -224,7 +224,7 @@ export function StoneBuilder() {
             <PriceLine product={product} price={variant.price} when={when} className="text-[1.25rem]" />
             <span className="micro">{capitalize(tierLabels[product.tier])}</span>
           </div>
-          <GreetingBadge className="w-fit" />
+          <WakeMountainLink />
         </div>
 
         <div className="grid gap-5">

@@ -14,6 +14,7 @@ import {
 } from "react";
 import { peaks } from "../data/peaks";
 import { type Pick, pickName, setupSearch } from "../gora/pick";
+import { whatsappWith } from "../lib/links";
 import { useAnswer } from "../lib/stored-answers";
 import { withFullStop } from "../lib/typography";
 import { useMediaQuery } from "../lib/use-media-query";
@@ -28,7 +29,8 @@ import { Story } from "./story";
 import { useNightScene } from "./use-night-scene";
 import { Words } from "./words";
 
-const SAMPLE_NAME = "Асель";
+/** Opens the sentence when the name is not known. */
+const NO_NAME = "Привет";
 const PHOTOS = "/sites/tabyldy/iskra";
 const KEY_STEP = 0.35;
 /** The button appears after this even if the mountain is still loading. */
@@ -58,7 +60,7 @@ export function NightGreeting() {
   const still = !!useReducedMotion();
   const isWide = useMediaQuery("(min-width: 900px)");
   const [storedName] = useAnswer("name");
-  const name = storedName.trim() || SAMPLE_NAME;
+  const name = storedName.trim() || NO_NAME;
 
   const [step, setStep] = useState<Step>("hello");
   const [slide, setSlide] = useState(0);
@@ -190,6 +192,10 @@ export function NightGreeting() {
     line2: null,
   });
 
+  const certificateMessage = `Здравствуйте! У меня сертификат на гору. Выбираю: ${mountain}.${
+    pick.kind === "track" ? " Файл маршрута пришлю в чат." : ""
+  }`;
+
   return (
     <div
       ref={root}
@@ -290,12 +296,15 @@ export function NightGreeting() {
       {step === "offer" && (
         <div className="dar-story">
           <div className="dar-hit" aria-live="polite">
-            <Words text={"Что дальше,\nувидит только тот, кому дарите."} wait={300} />
+            <Words text={"Вот она, твоя гора.\nОсталось её напечатать."} wait={300} />
           </div>
           <div className="dar-offer">
             <Link href={`/podarki/kamennaya-vershina?${giftSearch ?? ""}`} className="btn dar-open">
               Подарить гору
             </Link>
+            <a className="dar-link" href={whatsappWith(certificateMessage)} target="_blank" rel="noreferrer">
+              У меня сертификат, беру эту гору
+            </a>
             <button type="button" className="dar-link" onClick={() => setStep("choose")}>
               Разбудить другую гору
             </button>

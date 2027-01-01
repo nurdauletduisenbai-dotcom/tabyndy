@@ -12,7 +12,7 @@ export function NewYearBar() {
       </div>
       <div className="wrap ny-in">
         <NewYearClock />
-        <span className="ny-note">Сертификат на гору можно прислать ссылкой</span>
+        <span className="ny-note">Сертификат на гору можно прислать в WhatsApp</span>
         <Link className="ny-go" href="/podarki/sertifikat?variant=35">
           Подарить сертификат
         </Link>

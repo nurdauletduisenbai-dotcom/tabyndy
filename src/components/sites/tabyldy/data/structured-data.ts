@@ -1,16 +1,16 @@
-import { LIVE_SITE, PHONE, WHATSAPP } from "../lib/links";
+import { PHONE, TELEGRAM, WHATSAPP } from "../lib/links";
 import { type Product, productGroups } from "./products";
+import { SITE } from "./site-address";
 
 const organization = {
   "@type": "Organization",
-  "@id": `${LIVE_SITE}/#org`,
+  "@id": `${SITE}/#org`,
   name: "Magic Puzzle",
-  url: LIVE_SITE,
-  logo: { "@type": "ImageObject", url: `${LIVE_SITE}/brand/logo-512.png`, width: 512, height: 512 },
+  url: SITE,
+  logo: { "@type": "ImageObject", url: `${SITE}/sites/tabyldy/brand/logo-512.png`, width: 512, height: 512 },
 };
 
-/** Where the live site keeps a picture that lies in our `public/sites/tabyldy`. */
-const pictureUrl = (path: string) => LIVE_SITE + path.replace("/sites/tabyldy", "");
+const pictureUrl = (path: string) => SITE + path;
 
 const graph = (...items: object[]) => ({ "@context": "https://schema.org", "@graph": items });
 
@@ -24,7 +24,7 @@ export const siteData = graph(
     areaServed: { "@type": "Country", name: "Казахстан" },
     contactPoint: [
       { url: WHATSAPP, telephone: PHONE.href.replace("tel:", "") },
-      { url: "https://t.me/theirimshik" },
+      { url: TELEGRAM },
     ].map((contact) => ({
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -34,9 +34,9 @@ export const siteData = graph(
   },
   {
     "@type": "WebSite",
-    "@id": `${LIVE_SITE}/#website`,
+    "@id": `${SITE}/#website`,
     name: "Magic Puzzle",
-    url: LIVE_SITE,
+    url: SITE,
     inLanguage: "ru",
     publisher: organization,
   },
@@ -53,7 +53,7 @@ const breadcrumbs = (crumbs: Crumb[]) => ({
     "@type": "ListItem",
     position: index + 1,
     name,
-    item: `${LIVE_SITE}${path}`,
+    item: `${SITE}${path}`,
   })),
 });
 
@@ -61,7 +61,7 @@ export const pageData = (crumbs: Crumb[]) => graph(breadcrumbs(crumbs));
 
 /** A page whose things are not on sale yet, with the pages below it. */
 export function soonPageData(name: string, crumb: Crumb, parts?: Crumb[]) {
-  const url = `${LIVE_SITE}${crumb.path}`;
+  const url = `${SITE}${crumb.path}`;
   return graph(
     {
       "@type": parts ? "CollectionPage" : "WebPage",
@@ -71,7 +71,7 @@ export function soonPageData(name: string, crumb: Crumb, parts?: Crumb[]) {
       hasPart: parts?.map((part) => ({
         "@type": "WebPage",
         name: part.name,
-        url: `${LIVE_SITE}${part.path}`,
+        url: `${SITE}${part.path}`,
       })),
     },
     breadcrumbs([crumb]),
@@ -102,7 +102,7 @@ interface BatchOffer {
 
 export function serviceData(service: Service) {
   const { name, type, description, path, onlyInAstana, crumb = name, parents = [], offers } = service;
-  const url = `${LIVE_SITE}${path}`;
+  const url = `${SITE}${path}`;
   const astana = { "@type": "City", name: "Астана" };
   return graph(
     {
@@ -148,7 +148,7 @@ export const listData = (name: string, products: Product[], crumbs: Crumb[]) =>
         "@type": "ListItem",
         position: index + 1,
         name: product.name,
-        url: `${LIVE_SITE}/podarki/${product.slug}`,
+        url: `${SITE}/podarki/${product.slug}`,
       })),
     },
     breadcrumbs(crumbs),
@@ -169,16 +169,16 @@ export const blogData = (name: string, description: string, articles: ArticleInf
   graph(
     {
       "@type": "Blog",
-      "@id": `${LIVE_SITE}/blog#blog`,
+      "@id": `${SITE}/blog#blog`,
       name,
       description,
-      url: `${LIVE_SITE}/blog`,
+      url: `${SITE}/blog`,
       inLanguage: "ru",
       publisher: organization,
       blogPost: articles.map((article) => ({
         "@type": "BlogPosting",
         headline: article.title,
-        url: `${LIVE_SITE}${article.path}`,
+        url: `${SITE}${article.path}`,
         datePublished: article.published,
         image: pictureUrl(article.image),
       })),
@@ -188,7 +188,7 @@ export const blogData = (name: string, description: string, articles: ArticleInf
 
 export function articleData(article: ArticleInfo) {
   const { title, description, path, image, published, modified, list } = article;
-  const url = `${LIVE_SITE}${path}`;
+  const url = `${SITE}${path}`;
   return graph(
     {
       "@type": "Article",
@@ -218,7 +218,7 @@ export function articleData(article: ArticleInfo) {
               "@type": "ListItem",
               position: index + 1,
               name: item.name,
-              url: `${LIVE_SITE}${item.path}`,
+              url: `${SITE}${item.path}`,
             })),
           },
         ]
@@ -231,7 +231,7 @@ export function productData(product: Product) {
   const path = `/podarki/${product.slug}`;
   /** "/ шт от 50" is sold in batches of 50 and more. */
   const minimum = product.unit?.match(/от (\d+)/)?.[1];
-  const url = `${LIVE_SITE}${path}`;
+  const url = `${SITE}${path}`;
   return graph(
     {
       "@type": "Product",

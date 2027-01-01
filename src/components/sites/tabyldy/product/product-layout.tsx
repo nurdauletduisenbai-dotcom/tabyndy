@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { type ReactNode, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { BottomBar } from "../bottom-bar";
-import { hasGreeting, inputLabels, type Product, tierLabels, type Variant } from "../data/products";
-import { GreetingBadge } from "../greeting/greeting-badge";
+import { inputLabels, type Product, tierLabels, type Variant } from "../data/products";
 import { GUARANTEE, whatsappWith } from "../lib/links";
 import { capitalize, keepPrepositions, withFullStop } from "../lib/typography";
 import type { OrderRequest } from "../order/order-context";
@@ -112,7 +111,6 @@ interface ProductLayoutProps {
   eyebrow?: string;
   /** Under the list of what the buyer has to send. */
   note?: string;
-  greeting?: boolean;
   guarantee?: boolean;
 }
 
@@ -129,7 +127,6 @@ export function ProductLayout({
   extraAction,
   eyebrow,
   note = "Сначала пришлём превью. Печатаем после вашего «да».",
-  greeting = hasGreeting(product.slug),
   guarantee = true,
 }: ProductLayoutProps) {
   const order = useOrder();
@@ -159,7 +156,6 @@ export function ProductLayout({
             <PriceLine product={priced} when={variant?.when} className="text-[1.25rem]" />
             {!forCompanies && <span className="micro">{capitalize(tierLabels[product.tier])}</span>}
           </div>
-          {greeting && <GreetingBadge className="w-fit" />}
         </div>
 
         <div className="grid gap-6">

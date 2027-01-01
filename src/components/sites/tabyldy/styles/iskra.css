@@ -237,7 +237,9 @@
 }
 
 .dar-link {
+  align-items: center;
   min-height: 44px;
+  display: inline-flex;
   font-size: var(--fs-small);
   opacity: .85;
   text-underline-offset: 4px;

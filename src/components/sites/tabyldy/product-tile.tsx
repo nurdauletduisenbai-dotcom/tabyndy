@@ -2,12 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { getProduct } from "./data/products";
 import { ForName } from "./for-name";
-import { GreetingBadge } from "./greeting/greeting-badge";
 import { keepPrepositions } from "./lib/typography";
 import { PriceLine } from "./price-line";
-
-/** The one gift whose video greeting is worth a mark on its tile. */
-const WITH_BADGE = "kamennaya-vershina";
 
 interface ProductTileProps {
   slug: string;
@@ -18,7 +14,7 @@ interface ProductTileProps {
 /** A product as a photo with its name and price. The second photo shows on hover. */
 export function ProductTile({ slug, sizes, priority = false }: ProductTileProps) {
   const product = getProduct(slug);
-  const tile = (
+  return (
     <Link href={`/podarki/${slug}`} className="tile group">
       <div className="tile-ph">
         {product.soon && <span className="tile-no">Образец в работе</span>}
@@ -47,12 +43,5 @@ export function ProductTile({ slug, sizes, priority = false }: ProductTileProps)
         <ForName />
       </div>
     </Link>
-  );
-  if (slug !== WITH_BADGE) return tile;
-  return (
-    <div className="relative">
-      {tile}
-      <GreetingBadge short className="iskra-on-tile" />
-    </div>
   );
 }

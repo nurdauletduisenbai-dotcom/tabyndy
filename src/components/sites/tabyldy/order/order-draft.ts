@@ -215,7 +215,7 @@ export function describeOrder(draft: OrderDraft, shared: SharedAnswers, today: D
   const rows: (OrderRow | false)[] = [
     ...things,
     !isCertificate && !!variant && { label: "Вариант", value: variant.label },
-    forMountain && { label: "Как вручить", value: variant?.card ? "Картхолдер с QR" : "Ссылкой и QR" },
+    forMountain && { label: "Как вручить", value: variant?.card ? "В картхолдере" : "Пришлём в WhatsApp" },
     customDetail !== null && { label: "Своя деталь", value: customDetail.trim() || "Расскажу в чате" },
     !parts.length && {
       label: isCertificate ? "Для кого" : "Надпись",
@@ -289,4 +289,4 @@ function noteRow(note: string): OrderRow {
 }
 
 const certificateInWords = ({ gora, card, label }: Variant) =>
-  gora ? `на гору ${gora}, ${card ? "с картхолдером" : "ссылкой и QR"}` : label.replace(/^Н/, "н");
+  gora ? `на гору ${gora}, ${card ? "с картхолдером" : "электронный"}` : label.replace(/^Н/, "н");

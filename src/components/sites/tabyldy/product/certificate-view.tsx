@@ -13,6 +13,7 @@ import {
 import { useSearch } from "../lib/search";
 import { useToday } from "../lib/use-today";
 import { CertificateOptions } from "../order/certificate-options";
+import { WakeMountainLink } from "../wake-mountain-link";
 import { CertificateScene } from "./certificate-scene";
 import { NameField } from "./name-field";
 import { PhotoCarousel, type Slide } from "./photo-carousel";
@@ -24,7 +25,7 @@ const variants = getVariants("sertifikat");
 
 const generalSlides: Slide[] = [
   { src: "/sites/tabyldy/img/ads/ny_stone_home_4x5.jpg", text: "Гора дома под Новый год, картинка" },
-  { src: "/sites/tabyldy/img/gen/sertifikat-iskra.jpg", text: "Сертификат на гору, 3D-модель" },
+  { src: "/sites/tabyldy/img/gen/sertifikat-otkrytka.jpg", text: "Сертификат на гору, 3D-модель" },
 ];
 const sizeSlides: Slide[] = [
   { id: "35", file: "gora_35000" },
@@ -45,7 +46,7 @@ const isBeforeNewYear = (today: Date) => today.getMonth() === 11 && today.getDat
 
 function deliveryNote({ card, gora }: Variant) {
   if (card) return "Картхолдер можно забрать в Астане или получить курьером и почтой.";
-  if (gora) return "Ссылку пришлём после оплаты, в часы работы: пн–сб 10:00–19:00.";
+  if (gora) return "Сертификат на гору пришлём в чат после оплаты, в часы работы: пн–сб 10:00–19:00.";
   return "Сертификат на сумму пришлём в чат сразу после оплаты, пн–сб 10:00–19:00.";
 }
 
@@ -73,7 +74,6 @@ export function CertificateView() {
       customDetail={customDetail}
       eyebrow={today && isBeforeNewYear(today) ? "Подарок на Новый год" : undefined}
       orderLabel="Заказать сертификат"
-      greeting={forMountain}
       guarantee={forMountain}
       note={deliveryNote(variant)}
       photo={
@@ -144,9 +144,9 @@ export function CertificateView() {
         <p className="small max-w-[46ch]">
           {forMountain ? (
             <>
-              По QR открывается интерактивное видеопоздравление от вас, и там же человек выбирает себе гору. Мы
-              её делаем, это входит в цену. Есть месяц от дня подарка, чтобы выбрать гору, потом до двух
-              месяцев, чтобы её напечатать. Можно
+              Присылаем в WhatsApp сертификат и ссылку на страницу, где человек сам выбирает себе гору и пишет
+              нам, а мы её делаем. Это входит в цену. Есть месяц от дня подарка, чтобы выбрать гору, потом до двух месяцев, чтобы её
+              напечатать. Можно
             </>
           ) : (
             <>
@@ -157,6 +157,7 @@ export function CertificateView() {
           )}{" "}
           доплатить до вещи дороже. Деньгами не возвращается.
         </p>
+        {forMountain && <WakeMountainLink />}
       </div>
       <NameField label="Для кого сертификат?" />
     </ProductLayout>

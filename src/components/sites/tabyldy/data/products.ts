@@ -124,10 +124,6 @@ export const tierLabels: Record<Tier, string> = {
   premium: "большой подарок",
 };
 
-/** Gifts that come with an interactive video greeting. */
-const WITH_GREETING = new Set(["kamennaya-vershina", "sertifikat"]);
-export const hasGreeting = (slug: string) => WITH_GREETING.has(slug);
-
 /** The variants on sale; a race sells only the map styles that suit its course. */
 export function getVariants(slug: string, raceSlug?: string): Variant[] {
   const all = variants[slug] ?? [];

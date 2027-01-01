@@ -6,7 +6,7 @@ const COOKIE = "orders-session";
 /** The cookie goes only to the orders page and the files under it. */
 const PATH = "/zayavki";
 const DAYS = 30;
-/** Nothing counts the attempts, so a password that can be guessed is not accepted at all. */
+/** The count of attempts only slows guessing down, so a short password is not accepted at all. */
 const MIN_LENGTH = 12;
 
 function password() {

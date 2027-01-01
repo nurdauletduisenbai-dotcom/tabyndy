@@ -400,7 +400,7 @@ function Article() {
           <Link href="/podarki/sertifikat" className="pick post-wide group">
             <div className="tile-ph">
               <Image
-                src="/sites/tabyldy/img/gen/sertifikat-iskra.jpg"
+                src="/sites/tabyldy/img/gen/sertifikat-otkrytka.jpg"
                 alt="Подарочный сертификат"
                 fill
                 sizes="132px"

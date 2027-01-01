@@ -32,8 +32,8 @@
     "description": "Заявка, превью за 1–2 дня, печать, готово к дате. Самовывоз 0 ₸, курьер от {{delivery.courier}}, почта по Казахстану от {{delivery.post}}. Оплата Kaspi после превью."
   },
   "/iskra": {
-    "title": "Интерактивное видеопоздравление: начало вашего подарка · Magic Puzzle",
-    "description": "Личная страница, которая прилагается к «Каменной вершине» и к сертификату на гору. Разбудите гору пальцем и посмотрите, с чего начнётся ваш подарок."
+    "title": "Выберите свою гору · Magic Puzzle",
+    "description": "Найдите вершину или загрузите свой маршрут, разбудите гору пальцем и посмотрите её в 3D. Потом её можно заказать или подарить."
   },
   "/kompaniyam": {
     "title": "B2B: корпоративные подарки и 3D-печать, Астана · Magic Puzzle",
@@ -193,8 +193,8 @@
   },
   "/podarki/sertifikat": {
     "title": "Подарочный сертификат · Magic Puzzle",
-    "description": "На сумму от {{sertifikat.5}}, вещь человек выберет сам. Или на гору с интерактивным видеопоздравлением, от {{kamennaya-vershina.normal}}. Цена {{price}}. Превью до печати, делаем в Астане.",
-    "image": "/sites/tabyldy/img/gen/sertifikat-iskra.jpg",
+    "description": "На сумму от {{sertifikat.5}}, вещь человек выберет сам. Или на гору, от {{kamennaya-vershina.normal}}. Цена {{price}}. Превью до печати, делаем в Астане.",
+    "image": "/sites/tabyldy/img/gen/sertifikat-otkrytka.jpg",
     "imageAlt": "Подарочный сертификат"
   },
   "/podarki/tablichka-k-toyu": {

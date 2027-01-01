@@ -20,6 +20,9 @@ interface StepSummaryProps {
   onPhoneError: (wrong: boolean) => void;
 }
 
+/** The message is under the consent, below the edge of a phone screen. */
+const showError = (message: HTMLElement | null) => message?.scrollIntoView({ block: "nearest" });
+
 export function StepSummary({
   order,
   draft,
@@ -110,7 +113,7 @@ export function StepSummary({
       </label>
 
       {errors.sending && (
-        <p className="field-error" role="alert">
+        <p ref={showError} className="field-error" role="alert">
           Заявка не ушла. Попробуйте ещё раз или{" "}
           <a className="link" href={whatsappWith(order.message)} target="_blank" rel="noreferrer">
             пришлите её в WhatsApp
