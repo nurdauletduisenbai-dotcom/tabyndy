@@ -1,0 +1,137 @@
+/* Night-sky New Year bar */
+
+body:has(.ny) {
+  --ny: 64px;
+}
+.ny {
+  color: #fff;
+  background: #0c1635;
+  flex: none;
+  height: 64px;
+  position: relative;
+  overflow: hidden;
+}
+.ny-sky {
+  position: absolute;
+  inset: 0;
+}
+.ny-hills {
+  fill: #1b2a57;
+  width: 100%;
+  height: 30px;
+  position: absolute;
+  inset: auto 0 0;
+}
+.ny-snow {
+  background-image: radial-gradient(circle,#ffffffd9 1.2px,#0000 1.7px),radial-gradient(circle,#ffffff8c .9px,#0000 1.4px),radial-gradient(circle,#fff6 .7px,#0000 1.2px);
+  background-position: 12px 9px,37px 41px,5px 20px;
+  background-size: 97px 64px,61px 64px,43px 32px;
+  animation: 14s linear infinite ny-snow;
+  position: absolute;
+  inset: -128px 0 0;
+}
+@keyframes ny-snow {
+  to {
+    transform: translateY(128px);
+  }
+}
+.ny-in {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 28px;
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+.ny-clock {
+  white-space: nowrap;
+  gap: 1px;
+  margin: 0;
+  display: grid;
+}
+.ny-label {
+  font-size: var(--fs-micro);
+  color: #d5dcf2;
+  line-height: 1.25;
+}
+.ny-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.ny-happy {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.ny-note {
+  font-size: var(--fs-small);
+  color: #eef1fb;
+  margin-left: auto;
+  line-height: 1.35;
+  display: none;
+}
+.ny-go {
+  border-radius: var(--r-pill);
+  min-height: 44px;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  transition: background-color var(--d-fast);
+  background: #fff;
+  align-items: center;
+  padding: 0 18px;
+  font-weight: 600;
+  display: inline-flex;
+}
+.ny-go:hover {
+  background: var(--route-tint);
+}
+.ny-go:focus-visible {
+  outline-offset: 3px;
+  outline: 2px solid #fff;
+}
+.ny-flake {
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 1.3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  margin-right: 6px;
+}
+@media (min-width:768px) {
+  .ny-clock {
+    align-items: baseline;
+    gap: 12px;
+    display: flex;
+  }
+  .ny-label {
+    color: #fff;
+    font-size: 1rem;
+  }
+  .ny-note {
+    display: block;
+  }
+}
+@media (max-width:359px) {
+  .ny-in {
+    gap: 8px;
+  }
+  .ny-time {
+    font-size: 1.1875rem;
+  }
+  .ny-go {
+    padding: 0 11px;
+    font-size: .8125rem;
+  }
+  .ny-note {
+    font-size: .75rem;
+    line-height: 1.3;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ny-snow {
+    animation: none;
+  }
+}

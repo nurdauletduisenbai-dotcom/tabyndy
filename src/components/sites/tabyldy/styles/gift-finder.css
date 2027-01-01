@@ -1,0 +1,235 @@
+/* /podbor: answers bar and results */
+
+.pod-bar {
+  background: var(--paper);
+  scroll-margin-top: 0;
+}
+
+.pod-fields {
+  border-radius: var(--r);
+  background: var(--plaster);
+  display: grid;
+  position: relative;
+}
+
+.pod-field {
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  min-width: 0;
+  scroll-margin-top: 12px;
+  display: flex;
+}
+
+.pod-open {
+  text-align: left;
+  cursor: pointer;
+  flex: 1;
+  grid-template-columns: 6rem minmax(0,1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 8px 16px;
+  scroll-margin-top: 12px;
+  display: grid;
+}
+
+.pod-value {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+[data-set]>.pod-open .pod-value {
+  color: var(--ink);
+}
+
+.pod-chev {
+  color: var(--ink-2);
+  transition: transform var(--d-fast) ease-out;
+  flex: none;
+}
+
+[data-open] .pod-chev {
+  transform: rotate(180deg);
+}
+
+.pod-x {
+  width: 52px;
+  height: 52px;
+  color: var(--ink-2);
+  cursor: pointer;
+  border-radius: 50%;
+  flex: none;
+  place-items: center;
+  display: grid;
+}
+
+.pod-open:focus-visible,
+.pod-x:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+  border-radius: var(--r);
+}
+
+@media (hover:hover) {
+  .pod-x:hover {
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .pod-open:hover .pod-value {
+    color: var(--ink);
+  }
+}
+
+.pod-panel {
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+  padding: 20px 16px 28px;
+  display: grid;
+}
+
+.pod-fields>:last-child {
+  border-bottom: 0;
+}
+
+.pod-reset {
+  margin-top: 12px;
+  padding-block: 8px;
+  font-size: .9375rem;
+  display: inline-block;
+}
+
+.pod-way {
+  z-index: 1;
+  pointer-events: none;
+  height: 3px;
+  position: absolute;
+  inset: -1px 12px auto;
+}
+
+.pod-way:before {
+  content: "";
+  background: var(--route);
+  transform: scaleX(calc(.04 + var(--k) * .96));
+  transform-origin: 0;
+  transition: transform var(--d-scene) var(--ease-out);
+  position: absolute;
+  inset: 0;
+}
+
+.pod-way:after {
+  content: "";
+  background: radial-gradient(circle, var(--route) 5.5px, transparent 6px) 0 50% / 12px 12px no-repeat;
+  height: 12px;
+  transform: translateX(calc((.04 + var(--k) * .96) * 100%));
+  transition: transform var(--d-scene) var(--ease-out);
+  position: absolute;
+  top: -4.5px;
+  left: -6px;
+  right: 6px;
+}
+
+@media (min-width:768px) {
+  .pod-bar[data-stick] {
+    z-index: 20;
+    padding-block: 8px;
+    position: sticky;
+    top: 0;
+  }
+
+  .pod-fields {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+
+  .pod-field {
+    border-bottom: 0;
+  }
+
+  .pod-field+.pod-field,
+  .pod-panel+.pod-field {
+    border-left: 1px solid var(--line);
+  }
+
+  .pod-open {
+    grid-template-columns: minmax(0,1fr) auto;
+    align-content: center;
+    min-height: 76px;
+    padding: 12px 20px;
+  }
+
+  .pod-open .micro {
+    grid-column: 1/-1;
+  }
+
+  .pod-panel {
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+    order: 9;
+    grid-column: 1/-1;
+    padding: 28px 20px 32px;
+  }
+}
+
+.pod-chip {
+  height: 46px;
+  padding: 0 18px;
+  font-size: 1rem;
+}
+
+.pod-chip:not([aria-pressed=true]) {
+  background: var(--paper);
+  box-shadow: none;
+}
+
+.pod-panel .field input {
+  background: 0 0;
+  min-height: 44px;
+}
+
+.pod-best {
+  gap: 24px;
+  display: grid;
+}
+
+.pod-best-ph {
+  aspect-ratio: 1;
+  border-radius: var(--r);
+  background: var(--plaster);
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width:768px) {
+  .pod-best {
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(32px,5vw,72px);
+  }
+
+  .pod-best-ph {
+    aspect-ratio: 5/4;
+  }
+}
+
+.pod-why {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+.pod-end {
+  border-top: 1px solid var(--line);
+  gap: 32px;
+  padding-top: 36px;
+  display: grid;
+}
+
+@media (min-width:768px) {
+  .pod-end {
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 24px;
+  }
+}

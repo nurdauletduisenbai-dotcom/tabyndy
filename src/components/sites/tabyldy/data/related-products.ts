@@ -1,0 +1,23 @@
+/** What the product page offers next, by product. */
+export const relatedProducts: Record<string, string[] | undefined> = {
+  "relief-trassy-s-medalyu": ["tajl-lyuboj-marshrut", "relief-vershiny", "medalnica-imennaya", "brelok-gora"],
+  "trejlmap-na-dube": ["relief-vershiny", "relief-trassy-s-medalyu", "kamennaya-vershina", "tajl-lyuboj-marshrut"],
+  "medalnica-imennaya": ["tajl-lyuboj-marshrut", "brelok-gora", "relief-trassy-s-medalyu", "relief-vershiny"],
+  "tajl-lyuboj-marshrut": ["relief-trassy-s-medalyu", "relief-vershiny", "medalnica-imennaya", "brelok-gora"],
+  "brelok-gora": ["medalnica-imennaya", "relief-trassy-s-medalyu", "tajl-lyuboj-marshrut", "relief-vershiny"],
+  "brelok-yurta": ["brelok-shanyraq", "brelok-gora", "brelok-kliker", "brelok-kpp"],
+  "nochnik-litofaniya": ["figurka-po-foto", "relief-znachimogo-mesta", "tablichka-k-toyu", "medalnica-imennaya"],
+  "figurka-po-foto": ["brelok-kliker", "relief-znachimogo-mesta", "brelok-yurta", "relief-vershiny"],
+  "boblhed-po-foto": ["figurka-po-foto", "brelok-kliker", "priz-imennoj", "medalnica-imennaya"],
+  "relief-vershiny": ["tajl-lyuboj-marshrut", "kamennaya-vershina", "relief-trassy-s-medalyu", "medalnica-imennaya"],
+  "relief-znachimogo-mesta": ["relief-vershiny", "kamennaya-vershina", "tajl-lyuboj-marshrut", "relief-trassy-s-medalyu"],
+  "tablichka-k-toyu": ["relief-znachimogo-mesta", "figurka-po-foto", "medalnica-imennaya", "relief-vershiny"],
+  "priz-imennoj": ["medalnica-imennaya", "figurka-po-foto", "tajl-lyuboj-marshrut", "brelok-gora"],
+  "sertifikat": ["medalnica-imennaya", "tajl-lyuboj-marshrut", "brelok-gora", "relief-trassy-s-medalyu"],
+  "finisherskie-tajly": ["priz-imennoj"],
+  "kamennaya-vershina": ["relief-vershiny", "relief-trassy-s-medalyu", "tajl-lyuboj-marshrut", "relief-znachimogo-mesta"],
+  "brelok-kliker": ["brelok-gora", "brelok-yurta", "figurka-po-foto", "brelok-kpp"],
+  "brelok-kpp": ["brelok-gora", "brelok-yurta", "brelok-kliker", "brelok-koza"],
+  "brelok-koza": ["brelok-gora", "brelok-yurta", "brelok-kliker", "brelok-kpp"],
+  "brelok-shanyraq": ["brelok-yurta", "brelok-gora", "brelok-kliker", "brelok-kpp"],
+};

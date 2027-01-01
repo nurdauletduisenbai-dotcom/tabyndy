@@ -1,0 +1,843 @@
+[
+  {
+    "slug": "relief-trassy-s-medalyu",
+    "name": "Рельеф трассы с именем и временем",
+    "short": "Ваш марафон, полумарафон или 10 км: рельеф города, линия маршрута, имя и результат",
+    "group": "maps",
+    "tier": "premium",
+    "price": 55000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/route/wall_almaty_marathon.jpg",
+    "image2": "/sites/tabyldy/img/route/real_hong_kong_closeup.jpg",
+    "recipients": [
+      "partner",
+      "friend",
+      "self",
+      "dad",
+      "couple"
+    ],
+    "interests": [
+      "run",
+      "trail",
+      "bike",
+      "swim"
+    ],
+    "occasions": [
+      "finish",
+      "birthday",
+      "newyear",
+      "justso"
+    ],
+    "leadDays": 14,
+    "inputs": [
+      "gpx",
+      "text"
+    ],
+    "asks": [
+      "Название забега и год. Для своего маршрута GPX или ссылка на тренировку",
+      "Имя. Время с официального забега найдём сами"
+    ],
+    "description": [
+      "Рельеф города печатается слоями по 0,2 мм, линия маршрута ложится поверх и чуть выступает. Под картой лист с названием забега, именем и цифрами: время, темп, дистанция.",
+      "Размер один, 40 × 50 см, и три варианта карты. «Полный город» (75 000 ₸): все дома, парки и улицы в объёме, толстая рама из багетной мастерской, настоящее стекло. «Трасса» (55 000 ₸): улицы и парки по всей карте, объём только вдоль маршрута, бежевая основа, рама тоньше, акриловое стекло. «Рельеф» (55 000 ₸): горы, холмы и вода без домов, та же толстая рама и настоящее стекло.",
+      "Для забега из списка файл не нужен, трассу найдём сами. Свой маршрут делаем по GPX или ссылке на тренировку."
+    ]
+  },
+  {
+    "slug": "trejlmap-na-dube",
+    "name": "Трейлмап на дубовой доске",
+    "short": "Рельеф и маршрут напечатаны и закреплены на доске из массива дуба",
+    "group": "maps",
+    "tier": "premium",
+    "price": 28000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/trailmap_oak.jpg",
+    "recipients": [
+      "partner",
+      "self",
+      "friend",
+      "dad",
+      "couple"
+    ],
+    "interests": [
+      "trail",
+      "run",
+      "bike",
+      "travel"
+    ],
+    "occasions": [
+      "finish",
+      "birthday",
+      "newyear",
+      "justso"
+    ],
+    "leadDays": 10,
+    "inputs": [
+      "gpx",
+      "text"
+    ],
+    "soon": true,
+    "when": "образец в работе",
+    "description": [
+      "Дубовая доска 20 × 20 или 30 × 30 см, на ней напечатанный рельеф местности, сверху объёмная линия вашего трека. Внизу имя, дистанция, набор высоты, время.",
+      "Для трейлов, походов и велозаездов: Tengri Ultra, Кок-Жайляу, Большое Алматинское озеро, любой маршрут по GPX. Подвес на стену сзади."
+    ]
+  },
+  {
+    "slug": "medalnica-imennaya",
+    "name": "Именная медальница",
+    "short": "Силуэт вида спорта, имя, пять крючков. Детская с полкой для кубков",
+    "group": "hangers",
+    "tier": "mid",
+    "price": 6000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/medal_hanger.jpg",
+    "recipients": [
+      "kid",
+      "partner",
+      "friend",
+      "self",
+      "teacher",
+      "dad"
+    ],
+    "interests": [
+      "run",
+      "trail",
+      "bike",
+      "swim",
+      "ball",
+      "gym",
+      "kidsport"
+    ],
+    "occasions": [
+      "finish",
+      "birthday",
+      "newyear",
+      "school",
+      "justso"
+    ],
+    "leadDays": 3,
+    "inputs": [
+      "text",
+      "gpx"
+    ],
+    "asks": [
+      "Имя или надпись",
+      "Вид спорта. Для линии маршрута GPX или ссылка на тренировку"
+    ],
+    "description": [
+      "Планка 40 см с именем и силуэтом гор или линией вашего маршрута, под ней крючки. Надпись на русском или казахском: «Менің жетістіктерім».",
+      "Детская версия с полкой для кубков 9 000 ₸. Клубная серия с логотипом от 10 штук дешевле."
+    ]
+  },
+  {
+    "slug": "tajl-lyuboj-marshrut",
+    "name": "Тайл «любой маршрут» 120 мм",
+    "short": "Рельеф с вашей пробежкой, походом или заездом, подпись: дистанция, время, дата",
+    "group": "maps",
+    "tier": "mid",
+    "price": 10000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/route_tile.jpg",
+    "recipients": [
+      "self",
+      "friend",
+      "partner",
+      "colleague"
+    ],
+    "interests": [
+      "run",
+      "trail",
+      "bike",
+      "swim"
+    ],
+    "occasions": [
+      "finish",
+      "justso",
+      "birthday",
+      "newyear"
+    ],
+    "leadDays": 4,
+    "inputs": [
+      "gpx",
+      "text"
+    ],
+    "description": [
+      "Квадрат 120 мм с рельефом и линией маршрута по вашему GPX или ссылке на тренировку. Ставится на полку, собирается в серию стартов.",
+      "Набор из трёх (триатлон или серия забегов) от 27 000 ₸."
+    ]
+  },
+  {
+    "slug": "brelok-gora",
+    "name": "Гора-кликер",
+    "short": "Ваша вершина на ключах. Нажимаете на гору, и она щёлкает",
+    "group": "keychains",
+    "tier": "entry",
+    "price": 4500,
+    "image": "/sites/tabyldy/img/brelki/gora.jpg",
+    "image2": "/sites/tabyldy/img/brelki/gora_2.jpg",
+    "recipients": [
+      "friend",
+      "partner",
+      "self",
+      "colleague",
+      "dad"
+    ],
+    "interests": [
+      "run",
+      "trail",
+      "bike",
+      "swim"
+    ],
+    "occasions": [
+      "finish",
+      "birthday",
+      "newyear",
+      "justso"
+    ],
+    "leadDays": 10,
+    "when": "срок скажем в чате",
+    "inputs": [
+      "gpx",
+      "text"
+    ],
+    "asks": [
+      "Вершина из списка или свой маршрут в GPX",
+      "Надпись до 9 знаков, если нужна"
+    ],
+    "description": [
+      "Маленькая «Каменная вершина» на ключах. Рельеф построен по карте высот, в середине чуть приподнят: там механизм. По склону идёт оранжевая тропа, если маршрут известен.",
+      "Гора ходит вниз на 3 мм и щёлкает. Механизм придумали сами, пружина напечатана вместе с ним.",
+      "Спереди надпись до 9 знаков: высота, дата или имя. Выберите вершину из списка или пришлите свой маршрут."
+    ]
+  },
+  {
+    "slug": "brelok-yurta",
+    "name": "Юрта-кликер",
+    "short": "Нажимаете на купол, и юрта щёлкает. Решётка кереге, двери и шаңырақ сверху",
+    "group": "keychains",
+    "tier": "entry",
+    "price": 3900,
+    "image": "/sites/tabyldy/img/brelki/yurta.jpg",
+    "image2": "/sites/tabyldy/img/brelki/yurta_2.jpg",
+    "recipients": [
+      "friend",
+      "colleague",
+      "mom",
+      "grand",
+      "self"
+    ],
+    "interests": [
+      "travel",
+      "none"
+    ],
+    "occasions": [
+      "newyear",
+      "nauryz",
+      "birthday",
+      "corporate",
+      "justso"
+    ],
+    "leadDays": 10,
+    "when": "срок скажем в чате",
+    "inputs": [
+      "text"
+    ],
+    "asks": [
+      "Цвет"
+    ],
+    "description": [
+      "Юрта чуть больше грецкого ореха. По стене идёт кереге, деревянная решётка. Сверху шаңырақ, круглый венец юрты.",
+      "Купол нажимается целиком, ход 3 мм. Внутри наш печатный механизм: пружина и защёлка из одного куска.",
+      "Цвета на выбор: белая с оранжевым, чёрная с оранжевым, тёмно-зелёная с белым."
+    ]
+  },
+  {
+    "slug": "nochnik-litofaniya",
+    "name": "Ночник с вашим фото",
+    "short": "Литофания: при включении из белой пластины проявляется фотография",
+    "group": "lights",
+    "tier": "mid",
+    "price": 9000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/night_light.jpg",
+    "recipients": [
+      "mom",
+      "grand",
+      "partner",
+      "couple",
+      "kid"
+    ],
+    "interests": [
+      "none",
+      "dog",
+      "cat"
+    ],
+    "occasions": [
+      "march8",
+      "birthday",
+      "newyear",
+      "baby",
+      "toi"
+    ],
+    "leadDays": 3,
+    "inputs": [
+      "photo",
+      "text"
+    ],
+    "asks": [
+      "Одно контрастное фото"
+    ],
+    "soon": true,
+    "when": "образец в работе",
+    "description": [
+      "Фото печатается в толщине пластика: выключен, это белая панель, включён, это ваш снимок. Тёплая подсветка от USB.",
+      "Лучше всего выходят контрастные фото и питомцы."
+    ]
+  },
+  {
+    "slug": "figurka-po-foto",
+    "name": "Фигурка по фото, 10 см",
+    "short": "Мультяшная версия человека: причёска, очки, одежда как на фото",
+    "group": "figures",
+    "tier": "premium",
+    "price": 12000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/figure_desk.jpg",
+    "image2": "/sites/tabyldy/img/figure.png",
+    "recipients": [
+      "partner",
+      "colleague",
+      "teacher",
+      "friend",
+      "couple",
+      "mom",
+      "dad"
+    ],
+    "interests": [
+      "none",
+      "coffee",
+      "game",
+      "music",
+      "it",
+      "travel",
+      "fish",
+      "cook"
+    ],
+    "occasions": [
+      "birthday",
+      "corporate",
+      "toi",
+      "newyear",
+      "march8"
+    ],
+    "leadDays": 12,
+    "inputs": [
+      "photo",
+      "text"
+    ],
+    "asks": [
+      "Фото, где видны лицо и одежда",
+      "Предмет в руку, если нужен"
+    ],
+    "description": [
+      "Фигурка в стиле виниловых коллекционных: большая голова, узнаваемая причёска, очки и одежда. Предмет в руку (кружка, ноутбук, гитара) +5 000 ₸.",
+      "Сначала показываем рисунок, потом 3D-превью. Печатаем только после вашего «да». Без росписи, с набором красок и кистью 12 000 ₸, с ручной росписью 18 000 ₸. Пара 32 000 ₸, питомец от 15 000 ₸."
+    ]
+  },
+  {
+    "slug": "boblhed-po-foto",
+    "name": "Боблхед по фото, 18 см",
+    "short": "Фигурка с качающейся головой, портретное сходство, ручная роспись",
+    "group": "figures",
+    "tier": "premium",
+    "price": 45000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/bobblehead.jpg",
+    "recipients": [
+      "colleague",
+      "partner",
+      "dad",
+      "friend",
+      "teacher"
+    ],
+    "interests": [
+      "none",
+      "car",
+      "gym",
+      "it",
+      "music",
+      "game",
+      "fish"
+    ],
+    "occasions": [
+      "birthday",
+      "corporate",
+      "toi"
+    ],
+    "leadDays": 21,
+    "inputs": [
+      "photo",
+      "text"
+    ],
+    "soon": true,
+    "when": "образец в работе",
+    "description": [
+      "Классический боблхед: голова качается, костюм или форма по вашим фото, подставка с именем и надписью. Для руководителя, юбиляра, сотрудника года.",
+      "Делается дольше фигурки по фото: лепка головы, печать, роспись вручную. Сначала утверждаете эскиз и 3D-превью. Цена и срок после превью."
+    ]
+  },
+  {
+    "slug": "relief-vershiny",
+    "name": "Рельеф горы с вашим треком",
+    "short": "Шымбулак, пик Фурманова, Кок-Жайляу или Tengri Ultra на рабочем столе",
+    "group": "maps",
+    "tier": "mid",
+    "price": 18000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/shelf_statuette.jpg",
+    "recipients": [
+      "self",
+      "partner",
+      "friend",
+      "colleague",
+      "dad"
+    ],
+    "interests": [
+      "trail",
+      "run",
+      "bike",
+      "travel"
+    ],
+    "occasions": [
+      "finish",
+      "birthday",
+      "justso",
+      "newyear"
+    ],
+    "leadDays": 6,
+    "inputs": [
+      "gpx",
+      "text"
+    ],
+    "asks": [
+      "Название горы, GPX или ссылка на тренировку",
+      "Подпись на торце: откуда, куда"
+    ],
+    "description": [
+      "Кусок рельефа 15 × 15 см без рамки и стекла, линия вашего маршрута поверх. На торце подпись: откуда, куда, километры, набор высоты. Пластик под мрамор, матовый, в мелкую крапинку, трек красный.",
+      "Есть мини-рельеф Шымбулака или Медеу без трека, 6 000 ₸: напишите в чат."
+    ]
+  },
+  {
+    "slug": "relief-znachimogo-mesta",
+    "name": "Рельеф значимого места",
+    "short": "Где встретились, где выросли, где сделали предложение: кусочек города или гор в объёме",
+    "group": "maps",
+    "tier": "mid",
+    "price": 15000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/place_relief.jpg",
+    "recipients": [
+      "partner",
+      "couple",
+      "mom",
+      "dad",
+      "grand",
+      "self",
+      "friend"
+    ],
+    "interests": [
+      "none",
+      "travel"
+    ],
+    "occasions": [
+      "toi",
+      "birthday",
+      "march8",
+      "home",
+      "newyear",
+      "justso"
+    ],
+    "leadDays": 7,
+    "inputs": [
+      "text",
+      "photo"
+    ],
+    "asks": [
+      "Адрес или точка на карте",
+      "Подпись: имена, дата или слово"
+    ],
+    "description": [
+      "Квадрат 15 × 15 см с настоящим рельефом: двор детства в Алматы, аул бабушки, набережная, где познакомились, вершина, где сделали предложение. Нужен только адрес или точка на карте.",
+      "Печатаем пластиком под мрамор: матовый, в мелкую крапинку, как камень. Внизу белая табличка с подписью: имена, дата, слово. Маленькая метка в нужной точке. Варианты: на стол без рамки 15 000 ₸, в рамке 20 × 20 с акрилом 28 000 ₸."
+    ]
+  },
+  {
+    "slug": "tablichka-k-toyu",
+    "name": "Памятная табличка к тою",
+    "short": "Имя, дата и событие объёмными буквами: тұсаукесер, свадьба, юбилей",
+    "group": "awards",
+    "tier": "mid",
+    "price": 10000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/plaque_toi.jpg",
+    "recipients": [
+      "couple",
+      "kid",
+      "grand",
+      "mom",
+      "dad"
+    ],
+    "interests": [
+      "none"
+    ],
+    "occasions": [
+      "toi",
+      "baby",
+      "birthday",
+      "home"
+    ],
+    "leadDays": 4,
+    "inputs": [
+      "text",
+      "photo"
+    ],
+    "asks": [
+      "Имена, дата и название события",
+      "Язык: казахский или русский"
+    ],
+    "description": [
+      "Вещь, которая остаётся после тоя, когда конверт потрачен: имя ребёнка и дата тұсаукесера, имена пары и дата свадьбы, юбилей.",
+      "Орнамент и шрифт на выбор, текст на казахском или русском."
+    ]
+  },
+  {
+    "slug": "priz-imennoj",
+    "name": "Именной приз или награда",
+    "short": "Тренеру, учителю от класса, сотруднику года",
+    "group": "awards",
+    "tier": "mid",
+    "price": 9000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/trophy.jpg",
+    "recipients": [
+      "teacher",
+      "colleague",
+      "company"
+    ],
+    "interests": [
+      "gym",
+      "ball",
+      "none",
+      "kidsport"
+    ],
+    "occasions": [
+      "school",
+      "corporate",
+      "birthday"
+    ],
+    "leadDays": 5,
+    "inputs": [
+      "text",
+      "logo"
+    ],
+    "asks": [
+      "Текст надписи",
+      "Логотип, если нужен"
+    ],
+    "description": [
+      "Лаконичная форма, одна надпись, цвет на выбор: гиря-подставка, кубок, табличка. Можно подарить от всего класса или группы.",
+      "От 10 штук с логотипом: от 8 000 ₸ за штуку."
+    ]
+  },
+  {
+    "slug": "sertifikat",
+    "name": "Подарочный сертификат",
+    "short": "На сумму от 5 000 ₸, вещь человек выберет сам. Или на гору с интерактивным видеопоздравлением, от 35 000 ₸",
+    "group": "cert",
+    "tier": "entry",
+    "price": 5000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gen/sertifikat-iskra.jpg",
+    "recipients": [
+      "mom",
+      "dad",
+      "partner",
+      "friend",
+      "colleague",
+      "self",
+      "grand",
+      "couple",
+      "kid",
+      "teacher"
+    ],
+    "interests": [
+      "none",
+      "run",
+      "trail",
+      "bike",
+      "swim",
+      "car",
+      "dog",
+      "cat",
+      "coffee",
+      "cook",
+      "game",
+      "music",
+      "it",
+      "travel",
+      "fish",
+      "kidsport"
+    ],
+    "occasions": [
+      "birthday",
+      "newyear",
+      "march8",
+      "nauryz",
+      "justso",
+      "finish",
+      "toi"
+    ],
+    "leadDays": 0,
+    "when": "на сумму приходит сразу",
+    "inputs": [
+      "text"
+    ],
+    "asks": [
+      "Имя того, кому дарите",
+      "Для горы: видео и записка, по желанию"
+    ],
+    "description": [
+      "Сертификат на гору: личная страница с интерактивным видеопоздравлением, в ней имя, ваше видео и записка. Там же человек выбирает гору, а мы её делаем. Размер выбираете вы: 12 × 12 см высотой 5 см за 35 000 ₸ или 7 см за 45 000 ₸, большая 18,5 × 18,5 см за 110 000 ₸. Это цена со ссылкой и QR, с картхолдером, открыткой из пластика, на 5 000 ₸ дороже. Свою деталь на горе, например флажок, добавим от 5 000 ₸.",
+      "Сертификат на сумму: 5, 10, 20 или 35 тысяч на любую вещь с сайта. Пришлём в WhatsApp или на e-mail сразу после оплаты, в часы работы: пн–сб 10:00–19:00.",
+      "На картинке 3D-модель открытки."
+    ]
+  },
+  {
+    "slug": "finisherskie-tajly",
+    "name": "Финишерские тайлы и топо-медали",
+    "short": "Организаторам забегов и клубам: рельеф трассы каждому финишёру",
+    "group": "b2b",
+    "tier": "entry",
+    "price": 3000,
+    "priceFrom": true,
+    "unit": "/ шт от 50",
+    "image": "/sites/tabyldy/img/gen/finisher_tiles.jpg",
+    "recipients": [
+      "company"
+    ],
+    "interests": [
+      "run",
+      "trail",
+      "bike",
+      "swim"
+    ],
+    "occasions": [
+      "finish",
+      "corporate"
+    ],
+    "leadDays": 21,
+    "inputs": [
+      "gpx",
+      "logo"
+    ],
+    "description": [
+      "Рельеф трассы 80–120 мм с логотипом старта: медаль, которую хочется поставить на полку. Партии от 50 штук, клубные издания, брелоки с логотипом."
+    ]
+  },
+  {
+    "slug": "kamennaya-vershina",
+    "name": "Каменная вершина с вашим треком",
+    "short": "Гора из «мраморного» пластика на плите из натурального камня",
+    "group": "maps",
+    "tier": "premium",
+    "price": 35000,
+    "priceFrom": true,
+    "image": "/sites/tabyldy/img/gift/stone_clean.jpg",
+    "image2": "/sites/tabyldy/img/stone/stone_text.jpg",
+    "recipients": [
+      "self",
+      "partner",
+      "dad",
+      "friend",
+      "colleague"
+    ],
+    "interests": [
+      "trail",
+      "travel",
+      "run"
+    ],
+    "occasions": [
+      "finish",
+      "birthday",
+      "newyear",
+      "justso"
+    ],
+    "leadDays": 10,
+    "inputs": [
+      "gpx",
+      "text"
+    ],
+    "asks": [
+      "Название вершины, GPX или ссылка на тренировку",
+      "Надпись на передней стенке"
+    ],
+    "description": [
+      "Рельеф горы 12 × 12 см под мрамор, сверху красная линия вашего маршрута. На передней стенке глубокая надпись: вершина, высота, километры, набор высоты.",
+      "Стоит на плите из натурального камня 15 × 15 см. Загрузите GPX или найдите вершину и сразу увидите гору в 3D. Пример: Большой Алматинский пик, 3680 м."
+    ]
+  },
+  {
+    "slug": "brelok-kliker",
+    "name": "Кликер с именем",
+    "short": "Каждая буква на своей клавише. Нажимаете, и клавиша щёлкает",
+    "group": "keychains",
+    "tier": "entry",
+    "price": 3500,
+    "image": "/sites/tabyldy/img/brelki/kliker.jpg",
+    "image2": "/sites/tabyldy/img/brelki/kliker_2.jpg",
+    "recipients": [
+      "colleague",
+      "friend",
+      "self",
+      "partner",
+      "kid"
+    ],
+    "interests": [
+      "it",
+      "game",
+      "none"
+    ],
+    "occasions": [
+      "birthday",
+      "newyear",
+      "justso",
+      "corporate"
+    ],
+    "leadDays": 10,
+    "when": "срок скажем в чате",
+    "inputs": [
+      "text"
+    ],
+    "description": [
+      "Брелок с клавишами. Каждая буква стоит на своей, нажимаете, и она щёлкает.",
+      "От 2 до 4 букв: короткое имя или инициалы. Кириллица или латиница. Пример: Айя.",
+      "Пришлите буквы, покажем картинку до печати."
+    ]
+  },
+  {
+    "slug": "brelok-kpp",
+    "name": "Мини-КПП с госномером",
+    "short": "Рычаг ходит по шести передачам и щёлкает в каждой. Спереди номер машины",
+    "group": "keychains",
+    "tier": "entry",
+    "price": 3500,
+    "image": "/sites/tabyldy/img/brelki/kpp.jpg",
+    "image2": "/sites/tabyldy/img/brelki/kpp_2.jpg",
+    "recipients": [
+      "dad",
+      "partner",
+      "friend",
+      "colleague",
+      "self"
+    ],
+    "interests": [
+      "car"
+    ],
+    "occasions": [
+      "home",
+      "birthday",
+      "newyear",
+      "justso"
+    ],
+    "leadDays": 10,
+    "when": "срок скажем в чате",
+    "inputs": [
+      "plate"
+    ],
+    "description": [
+      "Маленькая коробка передач на ключах. Рычаг переключается по шести передачам и в каждой встаёт со щелчком.",
+      "Спереди номер машины, до 8 знаков. Пример: 777 KZT 02.",
+      "Пришлите номер, покажем картинку до печати."
+    ]
+  },
+  {
+    "slug": "brelok-koza",
+    "name": "Коза 2027 с именем",
+    "short": "Символ 2027 года. Тело гнётся, на бирке имя",
+    "group": "keychains",
+    "tier": "entry",
+    "price": 2900,
+    "image": "/sites/tabyldy/img/brelki/koza.jpg",
+    "image2": "/sites/tabyldy/img/brelki/koza_2.jpg",
+    "recipients": [
+      "colleague",
+      "friend",
+      "kid",
+      "mom",
+      "self"
+    ],
+    "interests": [
+      "none"
+    ],
+    "occasions": [
+      "newyear",
+      "birthday",
+      "corporate",
+      "justso"
+    ],
+    "leadDays": 10,
+    "when": "срок скажем в чате",
+    "inputs": [
+      "text"
+    ],
+    "description": [
+      "Коза, символ 2027 года. Год Козы по лунному календарю идёт с 6 февраля 2027.",
+      "Тело собрано из звеньев и гнётся. На бирке имя до 8 букв. Пример: Айя.",
+      "Для команды от 10 штук, у каждого своё имя: раздел «Компаниям»."
+    ]
+  },
+  {
+    "slug": "brelok-shanyraq",
+    "name": "Шаңырақ-гироскоп",
+    "short": "Шаңырақ внутри двух колец, всё крутится в разные стороны",
+    "group": "keychains",
+    "tier": "entry",
+    "price": 2900,
+    "image": "/sites/tabyldy/img/brelki/shanyraq.jpg",
+    "image2": "/sites/tabyldy/img/brelki/shanyraq_2.jpg",
+    "recipients": [
+      "friend",
+      "colleague",
+      "self",
+      "teacher",
+      "partner"
+    ],
+    "interests": [
+      "none",
+      "travel"
+    ],
+    "occasions": [
+      "newyear",
+      "nauryz",
+      "birthday",
+      "home",
+      "corporate",
+      "justso"
+    ],
+    "leadDays": 10,
+    "when": "срок скажем в чате",
+    "inputs": [
+      "text"
+    ],
+    "asks": [
+      "Цвет"
+    ],
+    "description": [
+      "Шаңырақ, круглый венец юрты, внутри двух колец. Крутните пальцем, и всё вращается в разные стороны.",
+      "Печатается сразу собранным. Ни клея, ни винтов, оси спрятаны внутри колец.",
+      "Диаметр 46 мм. Цвет на выбор: оранжевый, белый, чёрный, тёмно-зелёный."
+    ]
+  }
+]

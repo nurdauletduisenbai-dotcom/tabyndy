@@ -1,0 +1,88 @@
+[
+  {
+    "slug": "almaty-half-2026",
+    "name": "Almaty Half Marathon",
+    "city": "Алматы",
+    "date": "19 апреля 2026",
+    "iso": "2026-04-19",
+    "exact": true,
+    "preorderIso": "2026-04-10",
+    "next": "апрель 2027, дата уточняется",
+    "distances": "21,1 · 10 · 3 км",
+    "note": "больше 10 000 участников",
+    "season": "spring"
+  },
+  {
+    "slug": "tengri-ultra-2026",
+    "styles": [
+      "topo"
+    ],
+    "name": "Tengri Ultra",
+    "city": "Тамгалы-Тас",
+    "date": "9–10 мая 2026",
+    "iso": "2026-05-10",
+    "exact": true,
+    "preorderIso": "2026-05-01",
+    "next": "май 2027, дата уточняется",
+    "distances": "70 · 50 · 25 км трейл",
+    "season": "spring"
+  },
+  {
+    "slug": "ironman-astana-2026",
+    "styles": [
+      "city",
+      "route"
+    ],
+    "name": "IRONMAN 70.3 Astana",
+    "city": "Астана",
+    "date": "лето 2026",
+    "iso": "2026-08-31",
+    "exact": false,
+    "next": "лето 2027, дата уточняется",
+    "distances": "1,9 плавание · 90 вело · 21,1 бег",
+    "note": "три сегмента на трёх тайлах",
+    "season": "summer"
+  },
+  {
+    "slug": "almaty-marathon-2026",
+    "name": "Almaty Marathon",
+    "city": "Алматы",
+    "date": "27 сентября 2026",
+    "iso": "2026-09-27",
+    "exact": true,
+    "preorderIso": "2026-09-15",
+    "next": "сентябрь 2027, дата уточняется",
+    "distances": "42,2 · 21,1 · 10 км",
+    "note": "16 000 участников, 1 500 первых марафонцев",
+    "season": "autumn"
+  },
+  {
+    "slug": "turkistan-marathon-2026",
+    "styles": [
+      "city",
+      "route"
+    ],
+    "name": "Turkistan Marathon",
+    "city": "Туркестан",
+    "date": "25 октября 2026",
+    "iso": "2026-10-25",
+    "exact": true,
+    "preorderIso": "2026-10-15",
+    "next": "октябрь 2027, дата уточняется",
+    "distances": "42,2 · 21,1 · 10 км",
+    "season": "autumn"
+  },
+  {
+    "slug": "city-run-2026",
+    "name": "City Run",
+    "city": "Алматы",
+    "date": "15 ноября 2026",
+    "iso": "2026-11-15",
+    "exact": true,
+    "preorderIso": "2026-11-05",
+    "next": "ноябрь 2027, дата уточняется",
+    "distances": "10 · 5 км",
+    "note": "медали всем финишёрам",
+    "season": "autumn"
+  }
+]

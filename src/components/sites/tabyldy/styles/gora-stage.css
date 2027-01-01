@@ -1,0 +1,131 @@
+/* 3D mountain stage: photo, poster, canvas and pills */
+
+.gora-stage {
+  isolation: isolate;
+  user-select: none;
+  background: #6b5446;
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+}
+
+.gora-photo {
+  --w: calc(max(100cqw, 177.778cqh) * var(--z,1));
+  width: var(--w);
+  height: calc(var(--w) / 1.77778);
+  max-width: none;
+  transform: translate(calc(-1 * clamp(0px, var(--w) * var(--cx,.5) - 50cqw, var(--w) - 100cqw)), calc(-1 * clamp(0px, var(--w) / 1.77778 * var(--cy,.5) - 50cqh, var(--w) / 1.77778 - 100cqh)));
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+@container (max-aspect-ratio:1.4) {
+  .gora-photo {
+    --cx0: .487;
+  }
+}
+
+.gora-stage:not([style*=--cx]) .gora-photo {
+  --cx: var(--cx0,.5);
+}
+
+.gora-photo img {
+  pointer-events: none;
+}
+
+.gora-poster {
+  transition: opacity .5s var(--ease-out);
+}
+
+.gora-stage canvas {
+  opacity: 0;
+  cursor: grab;
+  transition: opacity .4s var(--ease-out);
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.gora-stage canvas:active {
+  cursor: grabbing;
+}
+
+.gora-stage[data-live] canvas {
+  opacity: 1;
+}
+
+.gora-stage[data-live] .gora-poster {
+  opacity: 0;
+}
+
+.gora-stage[data-live][data-busy] canvas {
+  opacity: .45;
+}
+
+.gora-stage[data-lost] canvas,
+.gora-stage[data-lost] .gora-poster {
+  opacity: 0;
+}
+
+.gora-lost {
+  z-index: 2;
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  max-width: 400px;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  margin: 0;
+  padding: 16px 20px;
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+}
+
+.gora-pill {
+  z-index: 2;
+  border-radius: var(--r-pill);
+  height: 36px;
+  color: var(--paper);
+  font-size: var(--fs-micro);
+  white-space: nowrap;
+  background: #14171abd;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  font-weight: 500;
+  display: inline-flex;
+  position: absolute;
+}
+
+button.gora-pill {
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  height: 44px;
+  color: var(--ink);
+  font-size: var(--fs-small);
+}
+
+.gora-hint {
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+.gora-stage[data-used] .gora-hint {
+  opacity: 0;
+}
+
+.gora-drop {
+  z-index: 3;
+  border-radius: var(--r);
+  border: 2px dashed var(--paper);
+  color: var(--paper);
+  pointer-events: none;
+  background: #14171a99;
+  place-items: center;
+  font-weight: 600;
+  display: grid;
+  position: absolute;
+  inset: 12px;
+}

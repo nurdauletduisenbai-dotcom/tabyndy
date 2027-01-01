@@ -1,0 +1,193 @@
+/* Keyrings: 3D stage and its controls */
+
+.br-stage {
+  position: relative;
+}
+
+@media (max-width:767.98px) {
+  .br-stage {
+    position: sticky;
+  }
+}
+
+.br-stage {
+  isolation: isolate;
+  user-select: none;
+  -webkit-touch-callout: none;
+  background: radial-gradient(120% 90% at 32% 12%,#eef0f2 0%,#dee1e4 52%,#ccd1d6 100%);
+  overflow: hidden;
+}
+
+.br-stage canvas {
+  opacity: 0;
+  cursor: grab;
+  width: 100%;
+  height: 100%;
+  transition: opacity .32s var(--ease-out);
+  position: absolute;
+  inset: 0;
+}
+
+.br-stage[data-live] canvas {
+  opacity: 1;
+}
+
+.br-poster,
+.br-tab img {
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg,#0000,#000 14% 86%,#0000),linear-gradient(#000 86%,#0000);
+  mask-composite: intersect;
+}
+
+.br-poster {
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity .32s var(--ease-out);
+}
+
+.br-stage[data-live] .br-poster {
+  opacity: 0;
+}
+
+.br-hint {
+  z-index: 2;
+  pointer-events: none;
+  font-size: var(--fs-small);
+  color: var(--ink);
+  font-weight: 500;
+  transition: opacity .3s;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.br-hint[data-off] {
+  opacity: 0;
+}
+
+.br-tools {
+  z-index: 2;
+  gap: 8px;
+  display: flex;
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+}
+
+.br-tool {
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  min-width: 48px;
+  height: 48px;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  transition: transform var(--d-fast) var(--ease-out);
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  font-weight: 600;
+  display: inline-flex;
+}
+
+.br-tool:active {
+  transform: scale(.96);
+}
+
+.br-tool[data-icon] {
+  padding: 0;
+}
+
+.br-tabs {
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--margin));
+  padding: 4px var(--margin);
+  scroll-padding-inline: var(--margin);
+  gap: 6px;
+  display: flex;
+  overflow-x: auto;
+}
+
+.br-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.br-tab {
+  border-radius: var(--r);
+  font-size: var(--fs-micro);
+  color: var(--ink-2);
+  white-space: nowrap;
+  flex: 1 0 88px;
+  justify-items: center;
+  gap: 2px;
+  padding: 4px 2px 10px;
+  font-weight: 500;
+  display: grid;
+  position: relative;
+}
+
+.br-tab img {
+  object-fit: contain;
+  width: 76px;
+  height: 76px;
+  transition: transform var(--d-base) var(--ease-out);
+}
+
+.br-tab:after {
+  content: "";
+  background: var(--route);
+  width: 8px;
+  height: 8px;
+  transition: transform .24s var(--ease-pop);
+  border-radius: 50%;
+  margin-left: -4px;
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: scale(0);
+}
+
+.br-tab[aria-selected=true] {
+  color: var(--ink);
+}
+
+.br-tab[aria-selected=true]:after {
+  transform: scale(1);
+}
+
+.br-tab[aria-selected=true] img {
+  transform: translateY(-3px)scale(1.08);
+}
+
+@media (min-width:768px) {
+  .br-tabs {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.br-colors {
+  flex-wrap: wrap;
+  gap: 10px;
+  display: flex;
+}
+
+.br-color {
+  width: 48px;
+  height: 48px;
+  transition: box-shadow var(--d-fast);
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: inset 0 0 0 1.5px #0000;
+}
+
+.br-color[aria-checked=true] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.br-color span {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  display: block;
+  box-shadow: inset 0 0 0 1px #14171a29;
+}

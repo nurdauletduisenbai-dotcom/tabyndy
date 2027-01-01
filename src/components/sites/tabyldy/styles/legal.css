@@ -1,0 +1,127 @@
+/* /usloviya and /privacy */
+
+.legal {
+  max-width: 60ch;
+}
+
+.legal>*+* {
+  margin-top: 1rem;
+}
+
+.legal h2 {
+  font-size: var(--fs-3);
+  font-variation-settings: var(--v-display);
+  letter-spacing: var(--tr-sub);
+  font-weight: 600;
+  line-height: var(--lh-sub);
+  text-wrap: balance;
+  margin-top: 3rem;
+}
+
+.legal h2+* {
+  margin-top: .875rem;
+}
+
+.legal p,
+.legal li {
+  max-width: 60ch;
+  line-height: 1.55;
+}
+
+.legal ul,
+.legal ol {
+  gap: .625rem;
+  padding-left: 1.25rem;
+  display: grid;
+}
+
+.legal ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.legal ul>li {
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.legal ul>li:before {
+  content: "";
+  background: var(--route);
+  border-radius: 999px;
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  top: .62em;
+  left: 0;
+}
+
+.legal ol {
+  list-style: decimal;
+}
+
+.legal ol>li::marker {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.legal table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.legal tr {
+  border-top: 1px solid var(--line);
+}
+
+.legal tr:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.legal th,
+.legal td {
+  text-align: left;
+  vertical-align: top;
+  padding: .875rem 0;
+  line-height: 1.5;
+}
+
+.legal th {
+  width: 38%;
+  padding-right: 1rem;
+  font-weight: 600;
+}
+
+.legal a {
+  text-decoration: underline;
+  text-decoration-color: var(--route);
+  text-underline-offset: .22em;
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width:560px) {
+  .legal th,
+  .legal td {
+    width: 100%;
+    display: block;
+  }
+
+  .legal th {
+    padding-bottom: .125rem;
+  }
+
+  .legal td {
+    padding-top: 0;
+  }
+
+  .legal tr {
+    padding: .875rem 0;
+    display: block;
+  }
+
+  .legal th,
+  .legal td {
+    padding-block: 0;
+  }
+}

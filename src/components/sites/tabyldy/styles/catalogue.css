@@ -1,0 +1,85 @@
+/* /podarki: filters above the catalogue */
+
+.catalogue-settle {
+  animation: catalogue-settle var(--d-settle) var(--ease-out) both;
+  animation-delay: calc(min(var(--i,0), 8) * 30ms);
+}
+
+@keyframes catalogue-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .catalogue-settle {
+    animation-name: catalogue-fade;
+    animation-delay: 0s;
+  }
+
+  @keyframes catalogue-fade {
+    0% {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.catalogue-tools {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  font-size: .9375rem;
+  display: flex;
+}
+
+.catalogue-pick {
+  min-height: 44px;
+  color: var(--ink-2);
+  align-items: center;
+  gap: 6px;
+  display: inline-flex;
+}
+
+.catalogue-pick select {
+  appearance: none;
+  field-sizing: content;
+  max-width: 60vw;
+  height: 44px;
+  font: inherit;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2314171A' stroke-width='1.5'/%3E%3C/svg%3E") right 3px center no-repeat;
+  border: 0;
+  border-radius: 4px;
+  padding: 0 20px 0 2px;
+  font-weight: 600;
+}
+
+.catalogue-pick select[data-on] {
+  text-decoration: underline;
+  text-decoration-color: var(--route);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+
+.catalogue-count {
+  color: var(--ink-2);
+  margin: 0 0 0 auto;
+}
+
+@media (max-width:767px) {
+  .catalogue-count {
+    margin-left: 0;
+  }
+}

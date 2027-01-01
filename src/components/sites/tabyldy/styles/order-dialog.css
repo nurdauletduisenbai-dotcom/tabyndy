@@ -1,0 +1,155 @@
+/* Order dialog: certificate options and summary */
+
+.cp {
+  gap: 14px;
+  display: grid;
+}
+
+.cp-sizes {
+  gap: 8px;
+  display: grid;
+}
+
+.cp-size {
+  border-radius: var(--r);
+  min-height: 52px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-align: left;
+  transition: background-color var(--d-fast), color var(--d-fast);
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  line-height: 1.25;
+  display: flex;
+}
+
+.cp-size b,
+.cp-text b {
+  font-weight: 600;
+}
+
+.cp-high {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cp-size[aria-checked=true] {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+
+.cp-size[aria-checked=true] .cp-high {
+  color: inherit;
+}
+
+.cp-add {
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 2px 14px;
+  padding: 12px 0;
+  display: grid;
+}
+
+.cp-text {
+  grid-row: 1/3;
+  gap: 2px;
+  display: grid;
+}
+
+.cp-plus {
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  justify-self: end;
+  font-weight: 600;
+}
+
+.cp-add input {
+  background: var(--ink-3);
+  appearance: none;
+  cursor: pointer;
+  width: 52px;
+  height: 32px;
+  transition: background-color var(--d-fast);
+  border-radius: 99px;
+  flex: none;
+  justify-self: end;
+  margin: 4px 0 0;
+  position: relative;
+}
+
+.cp-add input:after {
+  content: "";
+  width: 24px;
+  height: 24px;
+  transition: transform var(--d-base) var(--ease-out);
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+}
+
+.cp-add input:checked {
+  background: var(--ink);
+}
+
+.cp-add input:checked:after {
+  transform: translate(20px);
+}
+
+.cp-own {
+  border-bottom: 1px solid var(--line);
+}
+
+.cp-own .field {
+  padding-bottom: 16px;
+}
+
+.cp-own .field input {
+  scroll-margin-bottom: 120px;
+}
+
+.sum {
+  margin: 0;
+  display: grid;
+}
+
+.sum>div {
+  border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(0,7.5rem) minmax(0,1fr);
+  gap: 12px;
+  padding: 11px 0;
+  display: grid;
+}
+
+.sum dt {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.sum dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-weight: 500;
+}
+
+.sum .sum-all {
+  border-bottom: 0;
+  align-items: baseline;
+  padding-top: 16px;
+}
+
+.sum .sum-all dd {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .cp-add input:after {
+    transition: none;
+  }
+}

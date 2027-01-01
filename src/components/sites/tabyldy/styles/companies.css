@@ -1,0 +1,370 @@
+/* /kompaniyam: 3D studio and forms */
+
+.b2b-stage {
+  isolation: isolate;
+  background: var(--plaster);
+  height: clamp(300px,46svh,440px);
+  margin-inline: calc(-1 * var(--margin));
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width:768px) {
+  .b2b-stage {
+    border-radius: var(--r);
+    height: clamp(380px,52svh,600px);
+    margin-inline: 0;
+  }
+}
+
+.b2b-stage canvas {
+  opacity: 0;
+  cursor: grab;
+  transition: opacity .4s var(--ease-out);
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.b2b-stage canvas:active {
+  cursor: grabbing;
+}
+
+.b2b-stage[data-live] canvas {
+  opacity: 1;
+}
+
+.b2b-poster {
+  object-fit: cover;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  transition: opacity .4s var(--ease-out);
+  position: absolute;
+  inset: 0;
+}
+
+.b2b-stage[data-live] .b2b-poster {
+  opacity: 0;
+}
+
+.b2b-pill {
+  z-index: 2;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  height: 32px;
+  color: var(--ink);
+  font-size: var(--fs-micro);
+  align-items: center;
+  padding: 0 14px;
+  font-weight: 500;
+  display: inline-flex;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.b2b-hint {
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+.b2b-stage[data-used] .b2b-hint {
+  opacity: 0;
+}
+
+.b2b-drop {
+  z-index: 3;
+  border-radius: var(--r);
+  border: 2px dashed var(--ink);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  pointer-events: none;
+  place-items: center;
+  font-weight: 600;
+  display: grid;
+  position: absolute;
+  inset: 12px;
+}
+
+.b2b-file {
+  border-bottom: 1.5px solid var(--ink);
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  margin: 0;
+  display: flex;
+}
+
+.b2b-dot {
+  border-radius: 50%;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  position: relative;
+  box-shadow: inset 0 0 0 1px #14171a38;
+}
+
+.b2b-dot:after {
+  content: "";
+  border-radius: 50%;
+  position: absolute;
+  inset: -6px;
+}
+
+.b2b-dot[aria-checked=true]:after {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.b2b-dot[data-c=white] {
+  background: #f7f6f2;
+}
+
+.b2b-dot[data-c=black] {
+  background: #232528;
+}
+
+.b2b-dot[data-c=grey] {
+  background: #8f959b;
+}
+
+.b2b-dot+.b2b-dot {
+  margin-left: 4px;
+}
+
+.b2b-dot:last-of-type {
+  margin-right: 8px;
+}
+
+.b2b-range {
+  appearance: none;
+  cursor: pointer;
+  background: 0 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  display: block;
+}
+
+.b2b-range::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--route) calc(var(--p) * 100%), color-mix(in srgb, var(--ink) 22%, transparent) 0);
+  border-radius: 3px;
+  height: 3px;
+}
+
+.b2b-range::-moz-range-track {
+  background: linear-gradient(90deg, var(--route) calc(var(--p) * 100%), color-mix(in srgb, var(--ink) 22%, transparent) 0);
+  border-radius: 3px;
+  height: 3px;
+}
+
+.b2b-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background: var(--ink);
+  border: 4px solid var(--plaster);
+  width: 28px;
+  height: 28px;
+  box-shadow: 0 0 0 1.5px var(--ink);
+  border-radius: 50%;
+  margin-top: -12.5px;
+}
+
+.b2b-range::-moz-range-thumb {
+  background: var(--ink);
+  border: 4px solid var(--plaster);
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 0 0 1.5px var(--ink);
+  border-radius: 50%;
+}
+
+.b2b-vs {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+}
+
+.b2b-vs th,
+.b2b-vs td {
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+  padding: 18px 20px 18px 0;
+  font-weight: 400;
+}
+
+.b2b-vs tr:last-child>* {
+  border-bottom: 1px solid var(--line);
+}
+
+.b2b-vs thead th {
+  border-top: 0;
+  padding-top: 0;
+  font-weight: 600;
+}
+
+.b2b-vs tbody th {
+  width: 19%;
+  font-weight: 600;
+}
+
+.b2b-vs td {
+  color: var(--ink-2);
+}
+
+.b2b-vs .us {
+  color: var(--ink);
+  background: var(--plaster);
+  padding-left: 20px;
+  font-weight: 600;
+}
+
+.b2b-vs .us+td,
+.b2b-vs .us+th {
+  padding-left: 24px;
+}
+
+.b2b-vs thead th {
+  padding-top: 18px;
+}
+
+.b2b-vs thead .us {
+  border-radius: var(--r) var(--r) 0 0;
+}
+
+@media (max-width:767px) {
+  .b2b-vs thead {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
+  }
+
+  .b2b-vs,
+  .b2b-vs tbody,
+  .b2b-vs tr,
+  .b2b-vs th,
+  .b2b-vs td {
+    width: auto;
+    display: block;
+  }
+
+  .b2b-vs tr {
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+  }
+
+  .b2b-vs tr>*,
+  .b2b-vs tr:last-child>*,
+  .b2b-vs .us+td {
+    border: 0;
+  }
+
+  .b2b-vs tbody th {
+    width: auto;
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 1.25rem;
+  }
+
+  .b2b-vs td,
+  .b2b-vs .us+td {
+    grid-template-columns: 7.5rem 1fr;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: .9375rem;
+    display: grid;
+  }
+
+  .b2b-vs td:before {
+    content: attr(data-l);
+    color: var(--ink-2);
+    font-weight: 400;
+  }
+
+  .b2b-vs .us {
+    border-radius: var(--r-s);
+    order: -1;
+    margin: 0 -12px;
+    padding: 10px 12px;
+  }
+}
+
+.b2b-idea {
+  gap: 6px;
+  display: grid;
+}
+
+.b2b-idea label {
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+.b2b-idea-row {
+  border-bottom: 2px solid var(--ink);
+  align-items: center;
+  gap: 16px;
+  display: flex;
+}
+
+.b2b-idea-row:focus-within {
+  border-color: var(--route);
+}
+
+.b2b-idea input {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: -.02em;
+  background: 0 0;
+  border: 0;
+  flex: 1;
+  padding: 6px 0 10px;
+  font-size: clamp(1.625rem,3.6vw,2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.b2b-idea input:focus {
+  outline: none;
+}
+
+@media (max-width:767px) {
+  .b2b-idea input {
+    font-size: 1.375rem;
+  }
+
+  .b2b-idea-row {
+    gap: 10px;
+  }
+}
+
+.b2b-idea input::placeholder {
+  color: color-mix(in srgb, var(--ink) 34%, transparent);
+  opacity: 1;
+}
+
+.b2b-scroll {
+  margin-inline: calc(-1 * var(--margin));
+  padding: 2px var(--margin);
+  scrollbar-width: none;
+  gap: 8px;
+  display: flex;
+  overflow-x: auto;
+}
+
+.b2b-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width:768px) {
+  .b2b-scroll {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}

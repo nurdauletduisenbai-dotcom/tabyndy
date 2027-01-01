@@ -1,0 +1,127 @@
+/* Date field with its calendar */
+
+.datefield {
+  grid-template-columns: minmax(0,1fr);
+  gap: 2px;
+  min-width: 0;
+  display: grid;
+}
+
+.datefield-row {
+  position: relative;
+}
+
+.field .datefield-row input {
+  font-variant-numeric: tabular-nums;
+  padding-right: 30px;
+}
+
+.datefield-btn {
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  cursor: pointer;
+  justify-content: end;
+  place-items: center;
+  padding-right: 4px;
+  display: grid;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.datefield-btn svg,
+.datefield-head svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.datefield-cal {
+  z-index: 1;
+  border-radius: var(--r);
+  background: var(--white);
+  width: clamp(280px,100%,360px);
+  margin-top: 8px;
+  padding-bottom: 6px;
+  position: relative;
+}
+
+.datefield-end .datefield-cal {
+  justify-self: end;
+}
+
+.datefield-mid .datefield-cal {
+  justify-self: center;
+}
+
+.datefield-head {
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.datefield-head button {
+  cursor: pointer;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  display: grid;
+}
+
+.datefield-month {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.datefield-days {
+  grid-template-columns: repeat(7,minmax(40px,1fr));
+  display: grid;
+}
+
+.datefield-days span {
+  text-align: center;
+  font-size: var(--fs-micro);
+  color: var(--ink-2);
+  padding-block: 4px;
+}
+
+.datefield-days button {
+  border-radius: var(--r-s);
+  height: 40px;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--d-fast);
+}
+
+.datefield-days button[aria-current] {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.datefield-days button[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.datefield-cal button:disabled {
+  color: var(--ink-3);
+  opacity: .45;
+  cursor: default;
+}
+
+.datefield-cal button:focus-visible {
+  outline-offset: -2px;
+}
+
+.datefield-days button[aria-pressed=true]:focus-visible {
+  outline-offset: 1px;
+}
+
+@media (hover:hover) {
+  .datefield-days button:not(:disabled,[aria-pressed=true]):hover {
+    background: var(--plaster);
+  }
+}
