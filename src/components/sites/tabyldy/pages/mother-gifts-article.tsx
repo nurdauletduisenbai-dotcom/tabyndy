@@ -412,8 +412,7 @@ function Article() {
               <span className="tile-name">Подарочный сертификат</span>
               <PriceLine product={getProduct("sertifikat")} className="text-[0.9375rem]" />
               <span className="pick-note">
-                На сумму от 5&nbsp;000&nbsp;₸, вещь человек выберет сам. Или на гору с интерактивным
-                видеопоздравлением, от 35&nbsp;000&nbsp;₸
+                {getProduct("sertifikat").short}
               </span>
               <span className="pick-go">
                 <span className="link">Смотреть вещь</span>

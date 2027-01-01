@@ -1,8 +1,16 @@
+import { getPrice } from "../data/prices";
+
 /** Smaller orders are made too, but priced one by one. */
 export const MIN_BATCH = 10;
 
 /** Price for one piece from 10, from 30 and from 100 pieces. */
 type BatchPrices = [from10: number, from30: number, from100: number];
+
+const batchPrices = (id: StaffGift["id"]): BatchPrices => [
+  getPrice(`company.${id}.10`),
+  getPrice(`company.${id}.30`),
+  getPrice(`company.${id}.100`),
+];
 
 export interface StaffGift {
   id: "koza" | "kliker" | "birka";
@@ -19,7 +27,9 @@ export const nameTag: StaffGift = {
   text: "Плоская бирка в два цвета. Логотип компании и имя человека.",
   image: "/sites/tabyldy/img/keychains/birka.jpg",
   alt: "Плоская двухцветная бирка с именем",
-  prices: [1500, 1200, 990],
+  get prices() {
+    return batchPrices("birka");
+  },
 };
 
 export const staffGifts: StaffGift[] = [
@@ -29,7 +39,9 @@ export const staffGifts: StaffGift[] = [
     text: "Год Козы по лунному календарю: с 6 февраля 2027. Тело гнётся, на бирке имя.",
     image: "/sites/tabyldy/img/brelki/koza.jpg",
     alt: "Белая коза с оранжевыми рогами и копытами, на бирке имя",
-    prices: [2500, 2100, 1800],
+    get prices() {
+      return batchPrices("koza");
+    },
   },
   {
     id: "kliker",
@@ -37,7 +49,9 @@ export const staffGifts: StaffGift[] = [
     text: "Каждая буква на своей клавише, и каждая щёлкает. До 4 букв: инициалы или короткое имя.",
     image: "/sites/tabyldy/img/brelki/kliker.jpg",
     alt: "Брелок-кликер: три клавиши с буквами",
-    prices: [2900, 2500, 2200],
+    get prices() {
+      return batchPrices("kliker");
+    },
   },
   nameTag,
 ];

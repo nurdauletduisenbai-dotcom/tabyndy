@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { formatPrice, getProduct } from "../data/products";
 import { Faq } from "../faq";
 import { WHATSAPP, whatsappWith } from "../lib/links";
 import { ProductTile } from "../product-tile";
@@ -217,7 +218,7 @@ function Questions() {
             {
               question: "Медалей много, куда их?",
               answer:
-                "Нужна именная медальница: силуэт вида спорта, имя, пять крючков. Цена от 6\u00a0000\u00a0₸.",
+                `Нужна именная медальница: силуэт вида спорта, имя, пять крючков. Цена ${formatPrice(getProduct("medalnica-imennaya"))}.`,
             },
             {
               question: "Медаль в комплекте?",

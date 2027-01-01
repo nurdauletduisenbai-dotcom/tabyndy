@@ -1,0 +1,36 @@
+.price-input {
+  width: 8.5rem;
+  padding: 0.5rem 0.75rem;
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--white);
+  font-size: var(--fs-body);
+  text-align: right;
+}
+
+.price-input:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+
+.price-input.is-edited {
+  border-color: var(--route);
+}
+
+.price-input.is-wrong {
+  border-color: var(--error);
+}
+
+.price-save {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}

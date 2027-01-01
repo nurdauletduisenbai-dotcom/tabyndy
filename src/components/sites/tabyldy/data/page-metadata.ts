@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fillPrices } from "./prices";
 import pages from "./page-metadata.json";
 
 interface PageInfo {
@@ -14,10 +15,12 @@ const DEFAULT_IMAGE = { url: "/sites/tabyldy/og-default.png", width: 1200, heigh
 
 export type PagePath = keyof typeof pages;
 
-export function pageMetadata(path: string): Metadata {
+/** `price` goes in place of "{{price}}" in the description. */
+export function pageMetadata(path: string, price?: string): Metadata {
   const info = (pages as Record<string, PageInfo | undefined>)[path];
   if (!info) throw new Error(`No metadata for ${path}`);
-  const { title, description, image, imageAlt, type } = info;
+  const { title, image, imageAlt, type } = info;
+  const description = fillPrices(info.description, price);
   return {
     title,
     description,

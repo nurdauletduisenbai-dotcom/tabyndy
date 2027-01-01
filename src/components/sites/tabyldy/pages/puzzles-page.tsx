@@ -3,7 +3,7 @@ import { formatPrice } from "../data/products";
 import { serviceData } from "../data/structured-data";
 import { Faq } from "../faq";
 import { JsonLd } from "../json-ld";
-import { COUNTRY_FROM, PUZZLE_FROM } from "../puzzles/prices";
+import { countryFrom, placesFrom } from "../puzzles/prices";
 import { PuzzleStudio } from "../puzzles/puzzle-studio";
 
 function Questions() {
@@ -23,7 +23,7 @@ function Questions() {
           items={[
             {
               question: "Сколько стоит?",
-              answer: `Горы и города от ${formatPrice({ price: PUZZLE_FROM })}, Казахстан от ${formatPrice({ price: COUNTRY_FROM })}. Цена зависит от размера, числа деталей, высоты и коробки, она видна сразу, когда собираете пазл. Превью бесплатно, до оплаты.`,
+              answer: `Горы и города от ${formatPrice({ price: placesFrom() })}, Казахстан от ${formatPrice({ price: countryFrom() })}. Цена зависит от размера, числа деталей, высоты и коробки, она видна сразу, когда собираете пазл. Превью бесплатно, до оплаты.`,
             },
             {
               question: "Когда будет готово?",

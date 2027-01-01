@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { after } from "next/server";
-import { deleteExpiredOrders, isStoreReady, saveOrder } from "@/lib/orders/order-store";
-import { announceOrder } from "@/lib/orders/telegram";
+import { isStoreReady } from "@/lib/database";
+import { deleteExpiredOrders, saveOrder } from "@/lib/orders/order-store";
+import { announceOrder } from "@/lib/orders/telegram/bot";
 import { readOrder } from "./read-order";
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
   try {
     const id = await saveOrder(order);
     after(() =>
-      announceOrder({ number: id, total: order.total, rows: order.rows }).catch((error) =>
+      announceOrder(id, order.files).catch((error) =>
         console.error("Telegram message was not sent", error),
       ),
     );

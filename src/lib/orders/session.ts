@@ -1,5 +1,6 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { cookies } from "next/headers";
+import { isSame } from "./compare";
 
 const COOKIE = "orders-session";
 /** The cookie goes only to the orders page and the files under it. */
@@ -13,8 +14,6 @@ function password() {
   return value.length >= MIN_LENGTH ? value : null;
 }
 
-const digest = (value: string) => createHash("sha256").update(value).digest();
-const same = (a: string, b: string) => timingSafeEqual(digest(a), digest(b));
 /** The password is the key: a new password ends every session. */
 const sign = (until: string, key: string) =>
   createHmac("sha256", key).update(`orders:${until}`).digest("base64url");
@@ -23,14 +22,14 @@ export const isSignInReady = () => password() !== null;
 
 export function isPasswordRight(attempt: string) {
   const right = password();
-  return right !== null && same(attempt, right);
+  return right !== null && isSame(attempt, right);
 }
 
 export async function isSignedIn() {
   const key = password();
   const [until, signature] = (await cookies()).get(COOKIE)?.value.split(".") ?? [];
   if (!key || !until || !signature) return false;
-  return same(signature, sign(until, key)) && Number(until) > Date.now();
+  return isSame(signature, sign(until, key)) && Number(until) > Date.now();
 }
 
 export async function startSession() {

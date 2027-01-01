@@ -1,7 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { existsSync } from "node:fs";
-import { applicationDefault, cert, getApps, initializeApp } from "firebase-admin/app";
-import { FieldValue, type Firestore, getFirestore, Timestamp } from "firebase-admin/firestore";
+import { FieldValue, Timestamp } from "firebase-admin/firestore";
+import { connect } from "../database";
 import { isOrderStatus, type OrderStatus } from "./statuses";
 
 const ORDERS = "orders";
@@ -28,38 +27,6 @@ export interface SavedOrder extends Omit<IncomingOrder, "files"> {
   createdAt: Date | null;
   /** Names only, in the order of saving; the file itself is read by its place. */
   files: string[];
-}
-
-/**
- * Where the key of the Firebase project comes from:
- * FIREBASE_SERVICE_ACCOUNT holds the whole JSON key (hosting), or
- * GOOGLE_APPLICATION_CREDENTIALS holds the path of the key file (this computer).
- */
-const inlineKey = () => process.env.FIREBASE_SERVICE_ACCOUNT;
-const keyFile = () => process.env.GOOGLE_APPLICATION_CREDENTIALS;
-const testDatabase = () => process.env.FIRESTORE_EMULATOR_HOST;
-
-export function isStoreReady() {
-  const file = keyFile();
-  return !!(inlineKey() || testDatabase() || (file && existsSync(/* turbopackIgnore: true */ file)));
-}
-
-let database: Firestore | undefined;
-
-function connect() {
-  if (database) return database;
-  const name = "orders";
-  const key = inlineKey();
-  const app =
-    getApps().find((known) => known.name === name) ??
-    initializeApp(
-      testDatabase()
-        ? { projectId: "demo-magic-puzzle" }
-        : { credential: key ? cert(JSON.parse(key)) : applicationDefault() },
-      name,
-    );
-  database = getFirestore(app);
-  return database;
 }
 
 /** "270114-4F2A9C": the day in Astana and a random part. */
@@ -93,27 +60,31 @@ export async function saveOrder({ files, ...order }: IncomingOrder) {
 const text = (value: unknown) => (typeof value === "string" ? value : "");
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
+const toOrder = (number: string, saved: Record<string, unknown>): SavedOrder => ({
+  number,
+  // The status can be edited by hand in the Firebase console.
+  status: isOrderStatus(saved.status) ? saved.status : "новая",
+  product: text(saved.product),
+  phone: text(saved.phone),
+  buyer: text(saved.buyer),
+  total: text(saved.total),
+  createdAt: saved.createdAt instanceof Timestamp ? saved.createdAt.toDate() : null,
+  rows: list(saved.rows).map((row) => {
+    const { label, value } = (row ?? {}) as Record<string, unknown>;
+    return { label: text(label), value: text(value) };
+  }),
+  files: list(saved.files).map(text),
+});
+
 /** The latest orders, newest first. */
 export async function listOrders(): Promise<SavedOrder[]> {
   const found = await connect().collection(ORDERS).orderBy("createdAt", "desc").limit(SHOWN_AT_ONCE).get();
-  return found.docs.map((entry) => {
-    const saved: Record<string, unknown> = entry.data();
-    return {
-      number: entry.id,
-      // The status can be edited by hand in the Firebase console.
-      status: isOrderStatus(saved.status) ? saved.status : "новая",
-      product: text(saved.product),
-      phone: text(saved.phone),
-      buyer: text(saved.buyer),
-      total: text(saved.total),
-      createdAt: saved.createdAt instanceof Timestamp ? saved.createdAt.toDate() : null,
-      rows: list(saved.rows).map((row) => {
-        const { label, value } = (row ?? {}) as Record<string, unknown>;
-        return { label: text(label), value: text(value) };
-      }),
-      files: list(saved.files).map(text),
-    };
-  });
+  return found.docs.map((entry) => toOrder(entry.id, entry.data()));
+}
+
+export async function getOrder(number: string): Promise<SavedOrder | null> {
+  const saved = (await connect().collection(ORDERS).doc(number).get()).data();
+  return saved ? toOrder(number, saved) : null;
 }
 
 export async function setOrderStatus(number: string, status: OrderStatus) {

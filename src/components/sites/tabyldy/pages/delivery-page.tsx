@@ -1,4 +1,5 @@
 import { BottomBar } from "../bottom-bar";
+import { priceText } from "../data/prices";
 import { Timeline } from "../timeline";
 
 function Intro() {
@@ -30,13 +31,17 @@ const deliveries = [
   {
     title: "Курьер по Астане",
     before: "От ",
-    price: "1 500 ₸",
+    get price() {
+      return priceText("delivery.courier");
+    },
     after: ", в день готовности или на следующий. Точную цену скажем после адреса.",
   },
   {
     title: "По Казахстану",
     before: "Почтой от ",
-    price: "2 000 ₸",
+    get price() {
+      return priceText("delivery.post");
+    },
     after: ", 3–4 дня. Рамки едут в жёсткой коробке.",
   },
 ];

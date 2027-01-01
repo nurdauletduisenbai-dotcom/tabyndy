@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice, getProduct } from "../data/products";
+import { formatPrice, getProduct, products } from "../data/products";
 
 const keyrings = [
   { image: "/sites/tabyldy/img/brelki/yurta.jpg", alt: "Юрта-кликер" },
@@ -8,7 +8,10 @@ const keyrings = [
   { image: "/sites/tabyldy/img/brelki/kpp.jpg", alt: "Мини-КПП с госномером" },
 ];
 
-const from = getProduct("brelok-shanyraq");
+const { when } = getProduct("brelok-shanyraq");
+
+const lowestPrice = () =>
+  Math.min(...products.filter(({ group }) => group === "keychains").map(({ price }) => price));
 
 export function Keyrings() {
   return (
@@ -23,10 +26,10 @@ export function Keyrings() {
             </h2>
             <p className="small">Юрта, гора, шаңырақ, мини-КПП с вашим номером. Потрогайте их прямо на сайте.</p>
             <span className="price-line text-[0.9375rem]">
-              <span>{formatPrice({ price: from.price, priceFrom: true })}</span>
+              <span>{formatPrice({ price: lowestPrice(), priceFrom: true })}</span>
               <span className="when">
                 <span className="route-dot" aria-hidden />
-                <span>{from.when}</span>
+                <span>{when}</span>
               </span>
             </span>
             <span className="link mt-2 w-fit">Попробовать в 3D</span>

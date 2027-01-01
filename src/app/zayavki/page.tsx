@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { OrdersPage } from "@/components/sites/tabyldy/orders/orders-page";
 import { SignInPage } from "@/components/sites/tabyldy/orders/sign-in-page";
-import { isStoreReady, listOrders } from "@/lib/orders/order-store";
+import { isStoreReady } from "@/lib/database";
+import { listOrders } from "@/lib/orders/order-store";
 import { isSignedIn, isSignInReady } from "@/lib/orders/session";
 import { isOrderStatus } from "@/lib/orders/statuses";
 

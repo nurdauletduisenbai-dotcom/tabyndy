@@ -17,11 +17,12 @@ const SCENE_MS = 3200;
 const SCENE_SETTLE_MS = 720;
 const SWIPE_PX = 44;
 
-const lowestPrice = formatPrice({
-  price: Math.min(
-    ...products.filter(({ group }) => group !== "cert" && group !== "b2b").map(({ price }) => price),
-  ),
-});
+const lowestPrice = () =>
+  formatPrice({
+    price: Math.min(
+      ...products.filter(({ group }) => group !== "cert" && group !== "b2b").map(({ price }) => price),
+    ),
+  });
 
 /** True once the page has fully loaded; the four hidden scenes wait for it. */
 function useWindowLoaded() {
@@ -193,7 +194,7 @@ export function Hero() {
 
       <p className="hero-lead lead">
         Подарки с именем, 3D-печать в Астане.{" "}
-        <span className="whitespace-nowrap">От {lowestPrice}.</span> Впишите имя и увидите вещь до печати.
+        <span className="whitespace-nowrap">От {lowestPrice()}.</span> Впишите имя и увидите вещь до печати.
       </p>
 
       <div

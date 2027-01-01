@@ -1,4 +1,5 @@
-import { PUZZLE_FROM } from "../puzzles/prices";
+import { puzzlesFrom } from "../puzzles/prices";
+import { fillPrices, formatAmount, getPrice } from "./prices";
 import groupsJson from "./product-groups.json";
 import productsJson from "./products.json";
 import { RACE_MAP, races } from "./races";
@@ -39,13 +40,50 @@ export interface Variant {
   when?: string;
   /** Certificates only: the size of the mountain it buys. */
   gora?: string;
+  /** Certificates only: the stone mountain of this size, which sets the price. */
+  stone?: string;
   /** Certificates only: comes in a printed card holder. */
   card?: boolean;
 }
 
-export const products = productsJson as Product[];
 export const productGroups: { id: string; label: string }[] = groupsJson;
-const variants: Record<string, Variant[] | undefined> = variantsJson;
+
+/** Prices and the texts that mention them are read anew each time: the owner can change a price. */
+function withPrice(slug: string, { label, ...variant }: Omit<Variant, "price">): Variant {
+  return {
+    ...variant,
+    get price() {
+      if (!variant.stone) return getPrice(`${slug}.${variant.id}`);
+      return getPrice(`kamennaya-vershina.${variant.stone}`) + (variant.card ? getPrice("sertifikat.card") : 0);
+    },
+    get label() {
+      return fillPrices(label, formatAmount(this.price));
+    },
+  };
+}
+
+const variants: Record<string, Variant[] | undefined> = Object.fromEntries(
+  Object.entries(variantsJson as Record<string, Omit<Variant, "price">[]>).map(([slug, list]) => [
+    slug,
+    list.map((variant) => withPrice(slug, variant)),
+  ]),
+);
+
+export const products = (productsJson as Omit<Product, "price">[]).map(
+  ({ short, description, ...product }): Product => ({
+    ...product,
+    /** A product with variants starts from the cheapest of them. */
+    get price() {
+      return cheapest(variants[product.slug] ?? [])?.price ?? getPrice(product.slug);
+    },
+    get short() {
+      return fillPrices(short);
+    },
+    get description() {
+      return description.map((paragraph) => fillPrices(paragraph));
+    },
+  }),
+);
 
 const bySlug = new Map(products.map((product) => [product.slug, product]));
 
@@ -56,7 +94,9 @@ export const puzzleProduct: Product = {
   short: "Казахстан, горы и города мира в объёме",
   group: "puzzles",
   tier: "mid",
-  price: PUZZLE_FROM,
+  get price() {
+    return puzzlesFrom();
+  },
   priceFrom: true,
   image: "/sites/tabyldy/puzzles/kazakhstan-3d-large.webp",
   leadDays: 0,
@@ -103,8 +143,7 @@ export const cheapest = (list: Variant[]): Variant | undefined =>
 
 /** "от 55 000 ₸" */
 export function formatPrice({ price, priceFrom, unit }: Pick<Product, "price" | "priceFrom" | "unit">) {
-  const amount = price.toLocaleString("ru-RU").replace(/\s/g, "\u00a0");
-  return `${priceFrom ? "от " : ""}${amount}\u00a0₸${unit ? ` ${unit}` : ""}`;
+  return `${priceFrom ? "от " : ""}${formatAmount(price)}${unit ? ` ${unit}` : ""}`;
 }
 
 /** Production time for when today's date is not known yet (server render). */

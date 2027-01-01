@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BottomBar } from "../bottom-bar";
 import { BriefForm } from "../custom-order/brief-form";
+import { priceText } from "../data/prices";
 import { serviceData } from "../data/structured-data";
 import { Faq } from "../faq";
 import { JsonLd } from "../json-ld";
@@ -321,7 +322,7 @@ function Questions() {
             {
               question: "Как забрать?",
               answer:
-                "Самовывоз в Астане или курьер по городу от 1\u00a0500\u00a0₸. Почтой по Казахстану от 2\u00a0000\u00a0₸, 3–4\u00a0дня.",
+                `Самовывоз в Астане или курьер по городу от ${priceText("delivery.courier")}. Почтой по Казахстану от ${priceText("delivery.post")}, 3–4\u00a0дня.`,
             },
           ]}
         />

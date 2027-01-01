@@ -1,4 +1,5 @@
 import { formatDay, parseIso, startOfDay } from "../lib/dates";
+import { getPrice } from "./prices";
 import racesJson from "./races.json";
 
 export type RaceStyleId = "city" | "route" | "topo";
@@ -41,7 +42,9 @@ export const raceStyles: RaceStyle[] = [
   {
     id: "city",
     title: "Полный город",
-    price: 75000,
+    get price() {
+      return getPrice(`${RACE_MAP}.city`);
+    },
     body: "Весь город в объёме: каждый дом, парк и улица по всей карте.",
     frame: "Толстая рама из багетной мастерской, настоящее стекло.",
     sample: "/sites/tabyldy/img/route/style_city.jpg",
@@ -50,7 +53,9 @@ export const raceStyles: RaceStyle[] = [
   {
     id: "route",
     title: "Трасса",
-    price: 55000,
+    get price() {
+      return getPrice(`${RACE_MAP}.route`);
+    },
     body: "Улицы и парки по всей карте, дома и деревья в объёме только вдоль маршрута. Основа бежевая.",
     frame: "Рама тоньше, лёгкое акриловое стекло.",
     sample: "/sites/tabyldy/img/route/style_route.jpg",
@@ -59,7 +64,9 @@ export const raceStyles: RaceStyle[] = [
   {
     id: "topo",
     title: "Рельеф",
-    price: 55000,
+    get price() {
+      return getPrice(`${RACE_MAP}.topo`);
+    },
     body: "Горы, холмы и вода без домов: видно каждый подъём трассы.",
     frame: "Толстая рама из багетной мастерской, настоящее стекло.",
     sample: "/sites/tabyldy/img/route/style_topo.jpg",

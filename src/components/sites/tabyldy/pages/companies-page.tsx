@@ -9,11 +9,13 @@ import { NextDeadline } from "../companies/next-deadline";
 import { QuoteForm } from "../companies/quote-form";
 import { Studio } from "../companies/studio/studio";
 import pages from "../data/page-metadata.json";
+import { priceText } from "../data/prices";
 import { formatPrice } from "../data/products";
 import { serviceData } from "../data/structured-data";
 import { Faq } from "../faq";
 import { JsonLd } from "../json-ld";
 import { WHATSAPP, whatsappWith } from "../lib/links";
+import { PriceOf } from "../live-prices";
 import { RouteRule } from "../route-rule";
 
 function Intro() {
@@ -56,7 +58,9 @@ const examples: { isWide?: boolean; src: string; alt: string; content: ReactNode
     content: (
       <>
         <h3 className="t-4 m-0">Подарки сотрудникам</h3>
-        <p className="m-0 max-w-[44ch] text-ink-2">У каждого своё имя. От 990&nbsp;₸ за штуку. </p>
+        <p className="m-0 max-w-[44ch] text-ink-2">
+          У каждого своё имя. От <PriceOf id="company.birka.100" /> за штуку.{" "}
+        </p>
         <a href="#ceny" className="link w-fit">
           Цены
         </a>
@@ -82,8 +86,8 @@ const examples: { isWide?: boolean; src: string; alt: string; content: ReactNode
       <>
         <h3 className="t-4 m-0">Награды и таблички</h3>
         <p className="m-0 max-w-[44ch] text-ink-2">
-          Сотрудник года, финалисты турнира, логотип на ресепшен. От 10&nbsp;штук, от 8&nbsp;000&nbsp;₸ за
-          штуку.{" "}
+          Сотрудник года, финалисты турнира, логотип на ресепшен. От 10&nbsp;штук, от{" "}
+          <PriceOf id="priz-imennoj.batch" /> за штуку.{" "}
         </p>
       </>
     ),
@@ -124,7 +128,8 @@ const examples: { isWide?: boolean; src: string; alt: string; content: ReactNode
       <>
         <h3 className="t-4 m-0">Подарок партнёру или руководителю</h3>
         <p className="m-0 max-w-[44ch] text-ink-2">
-          Гора, на которую поднимался этот человек. На плите из натурального камня, от 35&nbsp;000&nbsp;₸.{" "}
+          Гора, на которую поднимался этот человек. На плите из натурального камня, от{" "}
+          <PriceOf id="kamennaya-vershina.normal" />.{" "}
           <span className="micro">Фото обработано.</span>
         </p>
         <Link href="/podarki/kamennaya-vershina" className="link w-fit">
@@ -169,8 +174,8 @@ function Examples() {
           ))}
         </ul>
         <p className="m-0 max-w-[60ch] text-ink-2">
-          Проводите забег? Медали и тайлы с рельефом трассы: от 3&nbsp;000&nbsp;₸ за штуку, партия от
-          50&nbsp;штук.{" "}
+          Проводите забег? Медали и тайлы с рельефом трассы: от{" "}
+          <PriceOf id="finisherskie-tajly" /> за штуку, партия от 50&nbsp;штук.{" "}
           <Link href="/podarki/finisherskie-tajly" className="link">
             Медали для забегов
           </Link>
@@ -415,8 +420,18 @@ function Advantages() {
 
 const deliveries = [
   { title: "Самовывоз, Астана", text: "0 ₸. Адрес и время договорим в WhatsApp." },
-  { title: "Курьер по Астане", text: "От 1 500 ₸, в день готовности или на следующий." },
-  { title: "По Казахстану", text: "Почтой от 2 000 ₸, 3–4 дня. Большую партию посчитаем отдельно." },
+  {
+    title: "Курьер по Астане",
+    get text() {
+      return `От ${priceText("delivery.courier")}, в день готовности или на следующий.`;
+    },
+  },
+  {
+    title: "По Казахстану",
+    get text() {
+      return `Почтой от ${priceText("delivery.post")}, 3–4 дня. Большую партию посчитаем отдельно.`;
+    },
+  },
   {
     title: "Если что-то не так",
     text: "Перепечатаем бесплатно или вернём деньги, если брак или сломалось в доставке.",
@@ -510,28 +525,29 @@ function Questions() {
 
 const LARGE_BATCH = 100;
 
-const service = serviceData({
-  name: "B2B: корпоративные подарки и 3D-печать для компаний",
-  type: "Корпоративные подарки, мерч с логотипом, награды, упаковка и мелкосерийная 3D-печать",
-  description: pages["/kompaniyam"].description,
-  path: "/kompaniyam",
-  crumb: "B2B, компаниям",
-  offers: {
-    name: "Именные вещи для сотрудников",
-    items: staffGifts.map(({ name, text, image, prices }) => ({
-      name,
-      description: text,
-      image,
-      price: batchPrice(prices, LARGE_BATCH),
-      from: LARGE_BATCH,
-    })),
-  },
-});
+const service = () =>
+  serviceData({
+    name: "B2B: корпоративные подарки и 3D-печать для компаний",
+    type: "Корпоративные подарки, мерч с логотипом, награды, упаковка и мелкосерийная 3D-печать",
+    description: pages["/kompaniyam"].description,
+    path: "/kompaniyam",
+    crumb: "B2B, компаниям",
+    offers: {
+      name: "Именные вещи для сотрудников",
+      items: staffGifts.map(({ name, text, image, prices }) => ({
+        name,
+        description: text,
+        image,
+        price: batchPrice(prices, LARGE_BATCH),
+        from: LARGE_BATCH,
+      })),
+    },
+  });
 
 export function CompaniesPage() {
   return (
     <main className="flex-1">
-      <JsonLd data={service} />
+      <JsonLd data={service()} />
       <Intro />
       <NextDeadline />
       <Examples />

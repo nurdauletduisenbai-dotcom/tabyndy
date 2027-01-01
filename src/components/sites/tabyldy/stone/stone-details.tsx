@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { priceText } from "../data/prices";
 import { GUARANTEE } from "../lib/links";
 
 const parts = [
@@ -11,7 +12,9 @@ const parts = [
   { title: "Плита", text: "Натуральный камень 15\u00a0×\u00a015\u00a0см. Оттенок у каждой свой." },
   {
     title: "Большая",
-    text: "Гора 18,5 × 18,5 см, высота 11 см, плита 22\u00a0×\u00a022\u00a0см. 110\u00a0000\u00a0₸.",
+    get text() {
+      return `Гора 18,5 × 18,5 см, высота 11 см, плита 22\u00a0×\u00a022\u00a0см. ${priceText("kamennaya-vershina.big")}.`;
+    },
   },
   { title: "Порядок", text: "Проверим рельеф и надпись, пришлём превью. Печатаем после вашего «да»." },
 ];

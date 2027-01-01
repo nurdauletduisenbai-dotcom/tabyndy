@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BottomBar } from "../bottom-bar";
-import { getProduct } from "../data/products";
+import { priceText } from "../data/prices";
+import { formatPrice, getProduct } from "../data/products";
 import { Faq } from "../faq";
 import { WHATSAPP, whatsappWith } from "../lib/links";
 import { PriceLine } from "../price-line";
@@ -79,7 +80,9 @@ const mapStyles = [
     title: "Рельеф",
     size: "40 × 50 см, в раме под стеклом",
     description: "Горы, холмы и вода. Видно каждый подъём трассы.",
-    price: "55\u00a0000\u00a0₸",
+    get price() {
+      return priceText("relief-trassy-s-medalyu.topo");
+    },
     href: "/beg?style=topo",
     ariaLabel: "Собрать такую: Рельеф",
     label: "Собрать такую",
@@ -92,7 +95,9 @@ const mapStyles = [
     title: "Полный город",
     size: "40 × 50 см, в раме под стеклом",
     description: "Каждый дом, парк и улица в объёме.",
-    price: "75\u00a0000\u00a0₸",
+    get price() {
+      return priceText("relief-trassy-s-medalyu.city");
+    },
     href: "/beg?style=city",
     ariaLabel: "Собрать такую: Полный город",
     label: "Собрать такую",
@@ -105,7 +110,9 @@ const mapStyles = [
     title: "Каменная вершина",
     size: "12 × 12 см, на плите из натурального камня",
     description: "Гора с красной тропой. Для трейла и походов.",
-    price: "от 35\u00a0000\u00a0₸",
+    get price() {
+      return formatPrice(getProduct("kamennaya-vershina"));
+    },
     href: "/podarki/kamennaya-vershina",
     ariaLabel: "Выбрать гору: Каменная вершина",
     label: "Выбрать гору",
@@ -288,7 +295,7 @@ function Questions() {
             {
               question: "Как забрать?",
               answer:
-                "Самовывоз в Астане или курьер по городу от 1\u00a0500\u00a0₸. Почтой по Казахстану от 2\u00a0000\u00a0₸, 3–4\u00a0дня.",
+                `Самовывоз в Астане или курьер по городу от ${priceText("delivery.courier")}. Почтой по Казахстану от ${priceText("delivery.post")}, 3–4\u00a0дня.`,
             },
             {
               question: "Если результат не понравится?",

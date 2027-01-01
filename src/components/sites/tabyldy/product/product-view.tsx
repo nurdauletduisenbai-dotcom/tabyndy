@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getPrice, priceText } from "../data/prices";
 import { cheapest, formatPrice, getProduct, getVariants } from "../data/products";
 import { RACE_MAP } from "../data/races";
 import { useSearch } from "../lib/search";
@@ -16,7 +17,7 @@ import { VariantChips } from "./variant-chips";
 const COMPANIES = "b2b";
 const FIGURE = "figurka-po-foto";
 const PET = "pet";
-const HELD_ITEM_PRICE = 5000;
+const HELD_ITEM = "figurka-po-foto.item";
 
 interface HeldItemProps {
   value: string;
@@ -29,7 +30,7 @@ function HeldItemField({ value, total, onChange }: HeldItemProps) {
   return (
     <div className="field max-w-[420px]">
       <label htmlFor="held-item">
-        Предмет в руку, +{formatPrice({ price: HELD_ITEM_PRICE })}. Можно не указывать
+        Предмет в руку, +{priceText(HELD_ITEM)}. Можно не указывать
       </label>
       <input
         id="held-item"
@@ -65,7 +66,7 @@ function PlainProductView({ slug }: { slug: string }) {
       photo={<ProductPhoto product={product} name={forCompanies ? "" : name} />}
       request={{
         details: item
-          ? [{ label: "Предмет в руку", value: `${item}, +${formatPrice({ price: HELD_ITEM_PRICE })}` }]
+          ? [{ label: "Предмет в руку", value: `${item}, +${priceText(HELD_ITEM)}` }]
           : undefined,
       }}
       extraAction={!forCompanies && <ShareButton product={product} name={name} />}
@@ -87,7 +88,7 @@ function PlainProductView({ slug }: { slug: string }) {
       {canHold && (
         <HeldItemField
           value={heldItem}
-          total={variant && variant.price + HELD_ITEM_PRICE}
+          total={variant && variant.price + getPrice(HELD_ITEM)}
           onChange={setHeldItem}
         />
       )}

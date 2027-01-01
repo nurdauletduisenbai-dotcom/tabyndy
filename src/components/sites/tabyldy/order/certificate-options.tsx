@@ -1,7 +1,7 @@
 import { useId } from "react";
+import { priceText } from "../data/prices";
 import { formatPrice, type Variant } from "../data/products";
 import { moveRadioWithArrows } from "../lib/radio-keys";
-import { CUSTOM_DETAIL_PRICE } from "./order-draft";
 
 interface CertificateOptionsProps {
   variants: Variant[];
@@ -100,7 +100,7 @@ export function CertificateOptions({
         <PricedSwitch
           title="Своя деталь"
           text="Например, цветок или флажок на горе."
-          price={`от +${formatPrice({ price: CUSTOM_DETAIL_PRICE })}`}
+          price={`от +${priceText("sertifikat.detail")}`}
           checked={customDetail !== null}
           onChange={(checked) => onCustomDetail(checked ? "" : null)}
         />

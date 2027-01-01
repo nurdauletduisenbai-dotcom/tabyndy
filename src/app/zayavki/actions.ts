@@ -17,13 +17,13 @@ export async function signIn(_state: SignInState, form: FormData): Promise<SignI
     return { error: "Пароль не подошёл." };
   }
   await startSession();
-  revalidatePath("/zayavki");
+  revalidatePath("/zayavki", "layout");
   return { error: "" };
 }
 
 export async function signOut() {
   await endSession();
-  revalidatePath("/zayavki");
+  revalidatePath("/zayavki", "layout");
 }
 
 export async function changeStatus(form: FormData) {
@@ -31,5 +31,5 @@ export async function changeStatus(form: FormData) {
   const status = form.get("status");
   if (!(await isSignedIn()) || !isOrderNumber(number) || !isOrderStatus(status)) return;
   await setOrderStatus(number, status);
-  revalidatePath("/zayavki");
+  revalidatePath("/zayavki", "layout");
 }

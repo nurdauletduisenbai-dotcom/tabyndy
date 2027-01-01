@@ -12,7 +12,7 @@ import {
   smallestSize,
 } from "./places";
 import { formatPrice } from "../data/products";
-import { BOX_EXTRA, CUT_EXTRA, HEIGHT_EXTRA, sizePrices } from "./prices";
+import { boxExtra, cutExtra, heightExtra, sizePrices } from "./prices";
 import type { Focus } from "./puzzle-scene";
 
 const LEVELS: Level[] = [0, 1, 2];
@@ -106,7 +106,7 @@ export function SetupPanel({ setup, onChange }: SetupPanelProps) {
         name="puzzle-cut"
         title="Сколько деталей"
         value={setup.cut}
-        options={CUTS.map((cut) => ({ value: cut, label: String(cuts[cut].pieces), price: extra(CUT_EXTRA[cut]) }))}
+        options={CUTS.map((cut) => ({ value: cut, label: String(cuts[cut].pieces), price: extra(cutExtra(cut)) }))}
         onChange={(cut) => onChange({ cut, size: Math.max(setup.size, smallestSize(cut)) as Level }, "cut")}
       />
       <Options
@@ -133,7 +133,7 @@ export function SetupPanel({ setup, onChange }: SetupPanelProps) {
           value: height,
           label: HEIGHTS[height],
           note: `${describe({ ...setup, height }).totalMm} мм`,
-          price: extra(HEIGHT_EXTRA[height]),
+          price: extra(heightExtra(height)),
           picture: <HeightPicture level={height} />,
         }))}
         onChange={(height) => onChange({ height }, "height")}
@@ -162,7 +162,7 @@ export function SetupPanel({ setup, onChange }: SetupPanelProps) {
                   />
                   <span className="pz-option-label">{title}</span>
                   <span className="micro">{text}</span>
-                  <span className="pz-price num">{extra(BOX_EXTRA[id])}</span>
+                  <span className="pz-price num">{extra(boxExtra(id))}</span>
                 </label>
               ))}
             </div>

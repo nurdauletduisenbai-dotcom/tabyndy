@@ -1,5 +1,6 @@
 import { engravingFields } from "../data/engraving-fields";
 import { occasions, isOccasion } from "../data/occasions";
+import { getPrice, priceText } from "../data/prices";
 import {
   cheapest,
   formatPrice,
@@ -27,12 +28,23 @@ export const stepTitles: Record<Step, string> = {
 
 export const deliveries: { id: DeliveryId; label: string; text: string }[] = [
   { id: "pickup", label: "Самовывоз в Астане, 0 ₸", text: "Самовывоз в Астане" },
-  { id: "courier", label: "Курьер по Астане, от 1 500 ₸", text: "Курьер по Астане" },
-  { id: "post", label: "Казпочта, от 2 000 ₸", text: "Казпочта" },
+  {
+    id: "courier",
+    get label() {
+      return `Курьер по Астане, от ${priceText("delivery.courier")}`;
+    },
+    text: "Курьер по Астане",
+  },
+  {
+    id: "post",
+    get label() {
+      return `Казпочта, от ${priceText("delivery.post")}`;
+    },
+    text: "Казпочта",
+  },
 ];
 
 const POST_DAYS = 4;
-export const CUSTOM_DETAIL_PRICE = 5000;
 
 /** What the visitor fills in inside the dialog. */
 export interface OrderDraft {
@@ -108,7 +120,7 @@ export interface Order {
 const FILE_INPUTS: ProductInput[] = ["gpx", "photo", "logo"];
 
 export const withCustomDetail = (variant: Variant, customDetail: string | null) => ({
-  price: variant.price + (customDetail === null ? 0 : CUSTOM_DETAIL_PRICE),
+  price: variant.price + (customDetail === null ? 0 : getPrice("sertifikat.detail")),
   priceFrom: customDetail !== null,
 });
 

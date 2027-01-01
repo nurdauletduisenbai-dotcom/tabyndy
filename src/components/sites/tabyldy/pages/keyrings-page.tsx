@@ -190,16 +190,17 @@ function Groups() {
   );
 }
 
-const list = listData(
-  "Брелоки на заказ в Астане",
-  keyrings.map(({ slug }) => getProduct(slug)),
-  [{ name: "Брелоки", path: "/brelki" }],
-);
+const list = () =>
+  listData(
+    "Брелоки на заказ в Астане",
+    keyrings.map(({ slug }) => getProduct(slug)),
+    [{ name: "Брелоки", path: "/brelki" }],
+  );
 
 export function KeyringsPage() {
   return (
     <main className="flex-1">
-      <JsonLd data={list} />
+      <JsonLd data={list()} />
       <Play />
       <KeyringList />
       <Groups />

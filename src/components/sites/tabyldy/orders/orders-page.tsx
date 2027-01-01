@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { signOut } from "@/app/zayavki/actions";
 import { cn } from "@/lib/utils";
 import { type SavedOrder, SHOWN_AT_ONCE } from "@/lib/orders/order-store";
 import type { OrderStatus } from "@/lib/orders/statuses";
-import { Logo } from "../logo";
 import { OrderCard } from "./order-card";
+import { OrdersFrame } from "./orders-frame";
 
 type Shown = OrderStatus | "все";
 
@@ -25,17 +24,7 @@ export function OrdersPage({ orders, shown }: OrdersPageProps) {
   const inTab = (tab: Shown) => (orders ?? []).filter(({ status }) => tab === "все" || status === tab);
   const visible = inTab(shown);
   return (
-    <main className="wrap grid flex-1 content-start gap-8 py-8 md:py-12">
-      <header className="flex items-center justify-between gap-4">
-        <Link href="/" aria-label="На сайт">
-          <Logo className="text-[1.125rem]" />
-        </Link>
-        <form action={signOut}>
-          <button type="submit" className="link small">
-            Выйти
-          </button>
-        </form>
-      </header>
+    <OrdersFrame>
       <h1 className="t-2 m-0">Заявки</h1>
       {orders ? (
         <>
@@ -68,6 +57,6 @@ export function OrdersPage({ orders, shown }: OrdersPageProps) {
       ) : (
         <p className="m-0 text-ink-2">База заявок не подключена: сайт не нашёл ключ Firebase.</p>
       )}
-    </main>
+    </OrdersFrame>
   );
 }

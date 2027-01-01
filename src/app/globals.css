@@ -21,6 +21,7 @@
 @import "../components/sites/tabyldy/styles/companies.css";
 @import "../components/sites/tabyldy/styles/article.css";
 @import "../components/sites/tabyldy/styles/legal.css";
+@import "../components/sites/tabyldy/styles/price-form.css";
 
 @custom-variant dark (&:is(.dark *));
 

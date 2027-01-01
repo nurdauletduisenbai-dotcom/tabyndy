@@ -2,6 +2,7 @@
 
 import { useFormStatus } from "react-dom";
 import { changeStatus } from "@/app/zayavki/actions";
+import { capitalize } from "@/lib/orders/present";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/orders/statuses";
 
 interface StatusButtonsProps {
@@ -22,7 +23,7 @@ function Buttons({ status }: { status: OrderStatus }) {
       aria-pressed={option === current}
       disabled={pending || option === status}
     >
-      {option[0].toUpperCase() + option.slice(1)}
+      {capitalize(option)}
     </button>
   ));
 }
